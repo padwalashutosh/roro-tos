@@ -1,0 +1,71 @@
+// ===============================
+// GATIVRA THEME VARIABLES
+// ===============================
+
+// Common Variables
+$primary-color: #F47C2C;                     // Logo Orange
+$primary-light: lighten($primary-color, 35%);
+$primary-dark: darken($primary-color, 8%);
+
+$secondary-color: #7c7c7c;
+$background-color: #ffffff;
+
+$text-color: #2e2e2e;
+$light-text: #5f5f5f;
+
+$white: #ffffff;
+$black: #1a1919;
+
+$border-color: #eadcd3;                      // Warm border tone
+
+$spacing-unit: 16px;
+
+$hover-bg: rgba(#F47C2C, 0.08);              // Soft orange hover
+$active-bg: rgba(#F47C2C, 0.18);             // Active highlight
+
+$text-on-primary: #ffffff;
+$hover-transition: all 0.2s ease;
+
+$menu-shadow: 4px 4px 15px rgba(0, 0, 0, 0.08);
+
+
+// ===============================
+// Sidebar Variables
+// ===============================
+$backdrop-color: rgba(0, 0, 0, 0.65);
+$backdrop-blur: 5px;
+$transition-speed: 0.3s;
+$sidebar-width: 240px;
+$sidebar-collapsed-width: 80px;
+
+
+// ===============================
+// Dashboard Variables (Converted from Blue to Orange)
+// ===============================
+
+$primary-blue: #F47C2C;                      // renamed but kept for compatibility
+$dark-blue: #D9641A;
+$light-blue: #FFF3EB;
+$accent-blue: #FF9A57;                       // lighter accent orange
+
+$light-gray: #f8f6f4;
+$medium-gray: #ece2db;
+$dark-gray: #333333;
+
+$shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+$border-radius: 8px;
+
+
+// ===============================
+// Mixins
+// ===============================
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin box-shadow {
+  box-shadow: 0 0 10px 1px rgba(#F47C2C, 0.08);
+}

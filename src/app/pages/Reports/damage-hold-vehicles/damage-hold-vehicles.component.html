@@ -1,0 +1,190 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Damage & HOLD Vehicles Report</h4>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+
+                            <!-- Row 1: From Date | To Date | Severity | Zone -->
+                            <div class="row align-items-center mb-2">
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field w-100">
+                                        <mat-label>From Date</mat-label>
+                                        <input matInput [matDatepicker]="fromPicker" formControlName="fromDate" readonly>
+                                        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+                                        <mat-datepicker #fromPicker></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field w-100">
+                                        <mat-label>To Date</mat-label>
+                                        <input matInput [matDatepicker]="toPicker" formControlName="toDate" readonly>
+                                        <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+                                        <mat-datepicker #toPicker></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field w-100">
+                                        <mat-label>Severity Level</mat-label>
+                                        <mat-select formControlName="severityLevel">
+                                            <mat-option value="">All</mat-option>
+                                            <mat-option value="Critical">Critical</mat-option>
+                                            <mat-option value="High">High</mat-option>
+                                            <mat-option value="Medium">Medium</mat-option>
+                                            <mat-option value="Low">Low</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field w-100">
+                                        <mat-label>Zone</mat-label>
+                                        <mat-select formControlName="zone">
+                                            <mat-option value="">All</mat-option>
+                                            <mat-option value="Zone A">Zone A</mat-option>
+                                            <mat-option value="Zone B">Zone B</mat-option>
+                                            <mat-option value="Zone C">Zone C</mat-option>
+                                            <mat-option value="Zone D">Zone D</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Vessel | Search | Clear -->
+                            <div class="row align-items-center">
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field w-100">
+                                        <mat-label>Vessel</mat-label>
+                                        <mat-select formControlName="vessel">
+                                            <mat-option value="">All</mat-option>
+                                            <mat-option value="MV Horizon Star">MV Horizon Star</mat-option>
+                                            <mat-option value="MV Pacific Dawn">MV Pacific Dawn</mat-option>
+                                            <mat-option value="MV Atlantic Cross">MV Atlantic Cross</mat-option>
+                                            <mat-option value="MV Northern Gate">MV Northern Gate</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-sm-3 d-flex align-items-center gap-2" style="padding-bottom: 20px;">
+                                    <button mat-raised-button type="button" class="button button--primary"
+                                        (click)="applyFilters()">
+                                        Search
+                                    </button>
+                                    <button mat-raised-button type="button" class="button button--warn"
+                                        (click)="clearSearch()">
+                                        <mat-icon>refresh</mat-icon> Clear
+                                    </button>
+                                </div>
+                            </div>
+
+                        </form>
+
+                        <!-- Table Section -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="vin">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.vin)">
+                                        <span class="vin-code">{{ element.vin }}</span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="damageCode">
+                                    <th mat-header-cell *matHeaderCellDef>Damage Code</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.damageCode)">
+                                        {{ element.damageCode }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="damageDescription">
+                                    <th mat-header-cell *matHeaderCellDef>Damage Description</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        style="max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+                                        [matTooltip]="element.damageDescription">
+                                        {{ element.damageDescription }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="severityLevel">
+                                    <th mat-header-cell *matHeaderCellDef>Severity Level</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="severity-badge" [ngClass]="getSeverityClass(element.severityLevel)">
+                                            {{ element.severityLevel }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="holdReason">
+                                    <th mat-header-cell *matHeaderCellDef>HOLD Reason</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        style="max-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+                                        [matTooltip]="element.holdReason">
+                                        {{ element.holdReason }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="inspectionDate">
+                                    <th mat-header-cell *matHeaderCellDef>Inspection Date</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.inspectionDate)">
+                                        {{ element.inspectionDate | date: 'dd-MMM-yyyy' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="inspector">
+                                    <th mat-header-cell *matHeaderCellDef>Inspector</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.inspector)">
+                                        {{ element.inspector }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="currentLocation">
+                                    <th mat-header-cell *matHeaderCellDef>Current Location</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.currentLocation)">
+                                        {{ element.currentLocation }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="daysInHold">
+                                    <th mat-header-cell *matHeaderCellDef>Days in HOLD</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.daysInHold)">
+                                        <span class="days-badge" [ngClass]="getDaysClass(element.daysInHold)">
+                                            {{ element.daysInHold }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No data found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+.container-app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  color: white;
+}
+
+.dashboard-bar {
+  display: flex;
+  gap: 30px;
+  padding: 12px 20px;
+  background: #111827;
+  border-bottom: 1px solid #1f2937;
+  font-weight: 500;
+
+  .hold { color: #ef5350; }
+  .wash { color: #ba68c8; }
+  .ready { color: #66bb6a; }
+    .inspected { color: #ffb300; }   // Amber / Orange
+  .parked { color: #42a5f5; }        // Blue
+}
+
+.viewer {
+  flex: 1;
+  position: relative;
+
+  canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+}
+
+.hover-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(0,0,0,0.9);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  transform: translate(15px, 15px);
+  border: 1px solid #334155;
+}

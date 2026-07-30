@@ -1,0 +1,17 @@
+<!-- breadcrumb.component.html -->
+<nav class="breadcrumb-container" *ngIf="isLoggedIn$ | async as isLoggedIn">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a routerLink="/home" class="breadcrumb-link">
+                <i class="icon-home"></i>
+                <span class="breadcrumb-text">Home</span>
+            </a>
+        </li>
+        <li *ngFor="let crumb of breadcrumbs; let last = last" class="breadcrumb-item" [class.active]="last">
+            <a *ngIf="!last" [routerLink]="crumb.link" class="breadcrumb-link">
+                <span class="breadcrumb-text">{{ crumb.title }}</span>
+            </a>
+            <span *ngIf="last" class="breadcrumb-text">{{ crumb.title }}</span>
+        </li>
+    </ol>
+</nav>

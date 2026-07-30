@@ -1,0 +1,124 @@
+<ng-container *ngIf="isLoggedIn$ | async">
+
+  <div id="mySidenav" class="sidenav" [class.open]="isNavOpen">
+
+      <!-- LOGO SECTION -->
+    <div class="sidebar-logo">
+      <img src="assets/PMS LOGO/image.png"
+           alt="GATIVRA-TOS RO-RO Logo"
+           class="logo-image">
+    </div>
+    <div class="sidenav-content">
+      <div *ngFor="let module of menuDto; let i = index" class="menu-section">
+
+        <!-- Direct Module -->
+        <div *ngIf="module.link && !module.subModules && !module.screens" class="menu-group">
+          <a [routerLink]="module.link" routerLinkActive="active" class="menu-title direct-link"
+            (click)="setPageTitle(module.admin); onNavigation(); toggleModule(i)">
+            <div class="menu-icon">
+              <i [class]="module.icon"></i>
+            </div>
+            <span class="menu-text">
+              {{ module.title }}
+            </span>
+          </a>
+        </div>
+
+        <!-- Module with submodules -->
+        <div *ngIf="module.subModules && module.subModules.length > 0" class="menu-group">
+          <div class="menu-title" (click)="setPageTitle(module.admin); toggleModule(i)">
+            <div class="menu-icon">
+              <i [class]="module.icon"></i>
+            </div>
+            <span class="menu-text">
+              {{ module.title }}
+            </span>
+            <div class="menu-arrow">
+              <i class="fas fa-chevron-down" [class.rotated]="isModuleOpen(i)"></i>
+            </div>
+          </div>
+
+          <div class="submodules-container" [class.open]="isModuleOpen(i)">
+            <div *ngFor="let subModule of module.subModules; let j = index" class="submodule-group">
+
+              <!-- Submodule with screens -->
+              <div *ngIf="subModule.screens && subModule.screens.length > 0">
+                <div class="submodule-title" (click)="setPageTitle(subModule.admin); toggleSubModule(i, j)">
+                  <div class="submodule-icon">
+                    <i [class]="subModule.icon"></i>
+                  </div>
+                  <span class="submodule-text">
+                    {{ subModule.title }}
+                  </span>
+                  <div class="submodule-arrow">
+                    <i class="fas fa-chevron-down" [class.rotated]="isSubModuleOpen(i, j)"></i>
+                  </div>
+                </div>
+
+                <div class="screens-container" [class.open]="isSubModuleOpen(i, j)">
+                  <div class="screens-inner">
+                    <a *ngFor="let screen of subModule.screens" [routerLink]="screen.link"
+                      routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+                      (click)="setPageTitle(screen.admin); onNavigation()">
+                      <div class="screen-icon">
+                        <i [class]="screen.icon"></i>
+                      </div>
+                      <span class="screen-text">
+                        {{ screen.title }}
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submodule direct link -->
+              <a *ngIf="subModule.link && (!subModule.screens || subModule.screens.length === 0)"
+                [routerLink]="subModule.link" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }" class="submodule-direct-link"
+                (click)="setPageTitle(subModule.admin); onNavigation()">
+                <div class="submodule-icon">
+                  <i [class]="subModule.icon"></i>
+                </div>
+                <span class="submodule-text">
+                  {{ subModule.title }}
+                </span>
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="sidebar-bottom-logo">
+    <img src="assets/PMS LOGO/Gativarpng.png"
+         alt="GATIVRA-TOS RO-RO Logo"
+         class="bottom-logo-image">
+  </div>
+  </div>
+
+  <!-- Backdrop for mobile -->
+  <div class="overlay" [class.visible]="isNavOpen && isMobile" (click)="closeNav()"></div>
+
+  <!-- OPEN ICON (Hamburger) -->
+  <svg *ngIf="!isNavOpen" xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24"
+    fill="none" stroke="#F47C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="feather feather-align-left" (click)="toggleNav()"
+    style="cursor: pointer; transition: 0.3s ease;">
+    <line x1="17" y1="10" x2="3" y2="10"></line>
+    <line x1="21" y1="6" x2="3" y2="6"></line>
+    <line x1="21" y1="14" x2="3" y2="14"></line>
+    <line x1="17" y1="18" x2="3" y2="18"></line>
+  </svg>
+
+  <!-- CLOSE ICON (Orange Round Button) -->
+  <svg *ngIf="isNavOpen" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"
+    fill="none" (click)="toggleNav()"
+    style="cursor: pointer; position: relative; left: 5px; transition: 0.3s ease;">
+    <circle cx="16" cy="16" r="14" fill="#F47C2C" stroke="#D9641A" stroke-width="1" />
+    <line x1="12" y1="12" x2="20" y2="20" stroke="white" stroke-width="2" stroke-linecap="round" />
+    <line x1="20" y1="12" x2="12" y2="20" stroke="white" stroke-width="2" stroke-linecap="round" />
+  </svg>
+
+</ng-container>

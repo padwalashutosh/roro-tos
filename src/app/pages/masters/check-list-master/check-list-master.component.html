@@ -1,0 +1,265 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Checklist Master</h4>
+                    </div>
+                </div>
+
+                <!-- Form Panel -->
+                <div class="card">
+                    <div class="card__body">
+                        <form [formGroup]="checklistForm" class="form" autocomplete="off">
+                            <div class="row">
+
+                                <!-- Checklist Name -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Checklist Name</mat-label>
+                                        <input matInput formControlName="checkListName" appTrim appSpecialChars
+                                            required>
+                                        <mat-error *ngIf="checklistForm.get('checkListName')?.hasError('required')">
+                                            Checklist Name is required
+                                        </mat-error>
+                                        <mat-error *ngIf="checklistForm.get('checkListName')?.hasError('invalidChars')">
+                                            Special characters (&#64;#$% etc.) are not allowed
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Checkpoint Type (Popup) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Checkpoint Type</mat-label>
+                                        <input type="text" matInput formControlName="checkpointTypeName" readonly
+                                            required>
+                                        <button mat-icon-button matSuffix color="primary"
+                                            (click)="openCheckpointTypePopup()" type="button"
+                                            matTooltip="Select Checkpoint Type">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <button *ngIf="checklistForm.get('checkpointTypeName')?.value" mat-icon-button
+                                            matSuffix color="warn" (click)="clearCheckpointType()" type="button"
+                                            matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                                        <mat-error
+                                            *ngIf="checklistForm.get('checkpointTypeName')?.hasError('required')">
+                                            Checkpoint Type is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Is Doc Required -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Is Doc Required</mat-label>
+                                        <mat-select formControlName="isDocRequired" required>
+                                            <mat-option [value]="true">Yes</mat-option>
+                                            <mat-option [value]="false">No</mat-option>
+                                        </mat-select>
+                                        <mat-error *ngIf="checklistForm.get('isDocRequired')?.hasError('required')">
+                                            This field is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Sequence ID -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Sequence ID</mat-label>
+                                        <input matInput formControlName="sequenceId"
+                                            (keypress)="allowOnlyNumbers($event)" maxlength="10" required>
+                                        <mat-error *ngIf="checklistForm.get('sequenceId')?.hasError('required')">
+                                            Sequence ID is required
+                                        </mat-error>
+                                        <mat-error *ngIf="checklistForm.get('sequenceId')?.hasError('pattern')">
+                                            Only digits are allowed
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Status (Edit Mode Only) -->
+                                <div class="col-sm-4" *ngIf="isEditMode">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="status" required>
+                                            <mat-option [value]="true">Active</mat-option>
+                                            <mat-option [value]="false">Inactive</mat-option>
+                                        </mat-select>
+                                        <mat-error *ngIf="checklistForm.get('status')?.hasError('required')">
+                                            Status is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label> Remark</mat-label>
+                                        <textarea matInput formControlName="checklistRemark" appTrim rows="2"
+                                            maxlength="300"></textarea>
+                                        <mat-hint align="end">{{ checklistForm.get('checklistRemark')?.value?.length ||
+                                            0
+                                            }}/300</mat-hint>
+                                    </mat-form-field>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="saveChecklist()">
+                                    <mat-icon>save</mat-icon>{{ isEditMode ? 'Update' : 'Save' }}
+                                </button>
+                                <button mat-raised-button type="button" class="button button--warn"
+                                    (click)="closeForm()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Checklist Name or Remark</mat-label>
+                                            <input matInput formControlName="searchQuery" (keyup.enter)="applyFilter()"
+                                                appTrim>
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option [value]="true">Active</mat-option>
+                                                <mat-option [value]="false">Inactive</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table Section -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="checkListId">
+                                    <th mat-header-cell *matHeaderCellDef>ID</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.checkListId)">
+                                        {{ element.checkListId }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="checkListName">
+                                    <th mat-header-cell *matHeaderCellDef>Checklist Name</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.checkListName)">
+                                        {{ element.checkListName }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="checkpointType">
+                                    <th mat-header-cell *matHeaderCellDef>Checkpoint Type</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.checkpointType?.name)">
+                                        {{ element.checkpointType?.name || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="isDocRequired">
+                                    <th mat-header-cell *matHeaderCellDef>Doc Required</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span
+                                            *ngIf="element.isDocRequired !== null && element.isDocRequired !== undefined">
+                                            {{ element.isDocRequired ? 'Yes' : 'No' }}
+                                        </span>
+                                        <span
+                                            *ngIf="element.isDocRequired === null || element.isDocRequired === undefined">—</span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="sequenceId">
+                                    <th mat-header-cell *matHeaderCellDef>Sequence ID</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.sequenceId)">
+                                        {{ element.sequenceId ?? '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="checklistRemark">
+                                    <th mat-header-cell *matHeaderCellDef>Remark</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.checklistRemark)">
+                                        {{ element.checklistRemark || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span *ngIf="element?.active === true || element?.active === false"
+                                            class="status-badge" [class.active]="element.active === true"
+                                            [class.inactive]="element.active === false">
+                                            {{ element.active ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                    <td mat-cell *matCellDef="let element">
+                                       <span class="inline-action-buttons" *ngIf="element.active">
+                                            <button type="button" mat-icon-button color="primary"
+                                                (click)="editForm(element)">
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button type="button" mat-icon-button color="warn"
+                                                (click)="deleteChecklist(element)">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No data found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

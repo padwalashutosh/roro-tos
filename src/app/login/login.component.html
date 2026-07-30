@@ -1,0 +1,223 @@
+<div class="login-container">
+  <!-- Background Column -->
+  <div class="background-column" style="background: url('assets/c-logo/bglogoimga.png') no-repeat center/cover;">
+    <div class="background-overlay"></div>
+    <div class="background-content"></div>
+  </div>
+
+  <!-- Form Column -->
+  <div class="form-column">
+    <div class="login-form-wrapper">
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="assets/PMS LOGO/image.png" alt="GATIVRA-TOS RO-RO Logo" class="logo-image">
+        </div>
+        <div class="title-container">
+          <h1 class="animated-title">GATIVRA-TOS RO-RO</h1>
+        </div>
+        <!-- Dynamic heading: Sign In / Forgot Password -->
+        <h2>{{ currentView === 'login' ? 'Sign In' : 'Forgot Password' }}</h2>
+      </div>
+
+      <!-- ─────────────── LOGIN FORM ─────────────── -->
+      <form *ngIf="currentView === 'login'"
+            [formGroup]="loginForm" class="login-form" autocomplete="off" (ngSubmit)="onLogin()">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-with-icon" [class.is-invalid]="f['username'].invalid && f['username'].touched">
+            <i class="material-icons">person</i>
+            <input type="text" class="form-control" formControlName="username" id="username"
+              placeholder="Enter username" autocomplete="username">
+          </div>
+          <mat-error *ngIf="f['username'].invalid && f['username'].touched">
+            Username is required
+          </mat-error>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-with-icon password-field"
+            [class.is-invalid]="f['password'].invalid && f['password'].touched">
+            <i class="material-icons">lock</i>
+            <input [type]="hidePassword ? 'password' : 'text'" class="form-control" formControlName="password"
+              id="password" placeholder="Enter password" autocomplete="new-password">
+            <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
+              <i class="material-icons">{{ hidePassword ? 'visibility' : 'visibility_off' }}</i>
+            </button>
+          </div>
+          <mat-error *ngIf="f['password'].invalid && f['password'].touched">
+            Password is required
+          </mat-error>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="remember" class="hidden-checkbox">
+              <span class="custom-checkbox"></span>
+              <span class="remember-text">Remember me</span>
+            </label>
+            <a href="#" class="forgot-link" (click)="showForgotPassword($event)">Forgot password?</a>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <span>Sign In</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="signup-text">
+          New here? <a href="#">Sign up now</a>
+        </div>
+      </form>
+
+      <!-- ─────────────── FORGOT PASSWORD – STEP 1: Enter Username & Send OTP ─────────────── -->
+      <form *ngIf="currentView === 'forgot-step1'"
+            [formGroup]="forgotStep1Form" class="login-form" autocomplete="off" (ngSubmit)="onSendOtp()">
+        <div class="form-group">
+          <label for="fp-username">Username</label>
+          <div class="input-with-icon"
+               [class.is-invalid]="fp1['fpUsername'].invalid && fp1['fpUsername'].touched">
+            <i class="material-icons">person</i>
+            <input type="text" class="form-control" formControlName="fpUsername" id="fp-username"
+              placeholder="Enter your username" autocomplete="off">
+          </div>
+          <mat-error *ngIf="fp1['fpUsername'].invalid && fp1['fpUsername'].touched">
+            Username is required
+          </mat-error>
+        </div>
+
+        <button type="submit" class="btn-login" [disabled]="otpSending">
+          <span>{{ otpSending ? 'Sending…' : 'Send OTP' }}</span>
+          <i class="fas fa-paper-plane"></i>
+        </button>
+
+        <div class="signup-text">
+          <a href="#" (click)="goToLogin($event)">&#8592; Return to Sign In</a>
+        </div>
+      </form>
+
+      <!-- ─────────────── FORGOT PASSWORD – STEP 2: Validate OTP ─────────────── -->
+      <form *ngIf="currentView === 'forgot-step2'"
+            [formGroup]="forgotStep2Form" class="login-form" autocomplete="off" (ngSubmit)="onValidateOtp()">
+
+        <!-- Read-only username reminder -->
+        <div class="form-group">
+          <label for="fp-username-ro">Username</label>
+          <div class="input-with-icon">
+            <i class="material-icons">person</i>
+            <input type="text" class="form-control" id="fp-username-ro"
+              [value]="forgotStep1Form.value.fpUsername" readonly
+              style="background: rgba(255,255,255,0.05); cursor: not-allowed;">
+          </div>
+        </div>
+
+        <!-- OTP field -->
+        <div class="form-group">
+          <label for="otp">OTP</label>
+          <div class="input-with-icon"
+               [class.is-invalid]="fp2['otp'].invalid && fp2['otp'].touched">
+            <i class="material-icons">pin</i>
+            <input type="text" class="form-control" formControlName="otp" id="otp"
+              placeholder="Enter OTP" maxlength="6" autocomplete="off">
+          </div>
+          <mat-error *ngIf="fp2['otp'].invalid && fp2['otp'].touched">
+            OTP is required
+          </mat-error>
+        </div>
+
+        <!-- Resend OTP with countdown -->
+        <div class="form-options" style="margin-top: -8px; margin-bottom: 16px;">
+          <span></span>
+          <span *ngIf="otpCountdown > 0" style="font-size: 13px; color: var(--text-muted, #aaa);">
+            Resend OTP in <strong>{{ otpCountdown }}s</strong>
+          </span>
+          <a *ngIf="otpCountdown === 0" href="#"
+             (click)="onResendOtp($event)"
+             style="font-size: 13px;">
+            Resend OTP
+          </a>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <span>Validate OTP</span>
+          <i class="fas fa-check"></i>
+        </button>
+
+        <div class="signup-text">
+          <a href="#" (click)="goToLogin($event)">&#8592; Return to Sign In</a>
+        </div>
+      </form>
+
+      <!-- ─────────────── RESET PASSWORD ─────────────── -->
+<form *ngIf="currentView === 'reset-password'"
+      [formGroup]="resetPasswordForm" class="login-form" autocomplete="off" (ngSubmit)="onResetPassword()">
+
+  <!-- Read-only username reminder -->
+  <div class="form-group">
+    <label for="reset-username">Username</label>
+    <div class="input-with-icon">
+      <i class="material-icons">person</i>
+      <input type="text" class="form-control" id="reset-username"
+        [value]="forgotStep1Form.value.fpUsername" readonly
+        style="background: rgba(255,255,255,0.05); cursor: not-allowed;">
+    </div>
+  </div>
+
+  <!-- New Password -->
+  <div class="form-group">
+    <label for="newPassword">New Password</label>
+    <div class="input-with-icon password-field"
+         [class.is-invalid]="rp['newPassword'].invalid && rp['newPassword'].touched">
+      <i class="material-icons">lock</i>
+      <input [type]="hidePassword ? 'password' : 'text'" class="form-control" formControlName="newPassword"
+        id="newPassword" placeholder="Enter new password" autocomplete="new-password">
+      <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
+        <i class="material-icons">{{ hidePassword ? 'visibility' : 'visibility_off' }}</i>
+      </button>
+    </div>
+    <mat-error *ngIf="rp['newPassword'].invalid && rp['newPassword'].touched">
+      Password is required (minimum 6 characters)
+    </mat-error>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="form-group">
+    <label for="confirmPassword">Confirm Password</label>
+    <div class="input-with-icon password-field"
+         [class.is-invalid]="(rp['confirmPassword'].invalid && rp['confirmPassword'].touched) || resetPasswordForm.errors?.['mismatch']">
+      <i class="material-icons">lock_outline</i>
+      <input [type]="hidePassword ? 'password' : 'text'" class="form-control" formControlName="confirmPassword"
+        id="confirmPassword" placeholder="Confirm new password" autocomplete="off">
+      <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
+        <i class="material-icons">{{ hidePassword ? 'visibility' : 'visibility_off' }}</i>
+      </button>
+    </div>
+    <mat-error *ngIf="rp['confirmPassword'].invalid && rp['confirmPassword'].touched">
+      Confirm Password is required
+    </mat-error>
+    <mat-error *ngIf="resetPasswordForm.errors?.['mismatch'] && rp['confirmPassword'].touched && rp['newPassword'].touched">
+      Passwords do not match
+    </mat-error>
+  </div>
+
+  <button type="submit" class="btn-login" [disabled]="isLoading">
+    <span>{{ isLoading ? 'Resetting...' : 'Reset Password' }}</span>
+    <i class="fas fa-sync-alt"></i>
+  </button>
+
+  <div class="signup-text">
+    <a href="#" (click)="goToLogin($event)">&#8592; Return to Sign In</a>
+  </div>
+</form>
+
+      <div class="login_footer">
+        <p class="version">{{version}}</p>
+        <p class="copyright">© Designed &amp; Developed by Suraj Informatics Pvt. Ltd.</p>
+      </div>
+
+      <div class="logo-icon" style="position: absolute; bottom: 25px; right: 30px; z-index: 5;">
+        <img src="assets/PMS LOGO/Gativarpng.png" alt="GATIVRA-TOS RO-RO Logo" class="logo-image"
+          style="width: 90px; height: 30px;">
+      </div>
+    </div>
+  </div>
+</div>

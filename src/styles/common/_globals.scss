@@ -1,0 +1,209 @@
+/* Global SCSS Variables */
+/* Global SCSS Variables - GATIVRA Theme */
+
+$primary-color: #F47C2C;                 // Logo Orange
+$primary-color-2: #D9641A;               // Dark Orange
+$primary-hover-color: darken($primary-color, 8%);
+
+$danger-color: #d64545;                  // Softer Red (more professional)
+
+$background-color: #fdf6f1;              // Very light warm background
+
+$text-color: #2e2e2e;
+$white: #ffffff;
+$black: #1a1919;
+
+$gray: #8f8787;
+$light-black: #6e6e6e;
+
+$hover-color: rgba(#F47C2C, 0.08);       // Light orange hover
+
+$border-color: #eadcd3;                  // Warm border tone
+$shadow-color: rgba(0, 0, 0, 0.08);
+
+$spacing-unit: 13px;
+$form-field-spacing-unit: 16px;
+$letter-spacing: 0.05em;
+
+/* Global Mixins */
+@mixin card-style {
+    margin-bottom: $spacing-unit * 1.10;
+    box-shadow: 0 4px 12px $shadow-color;
+    overflow: hidden;
+    background-color: $white;
+}
+
+@mixin button-style($bg-color, $hover-bg-color) {
+    border: none;
+    padding: $spacing-unit * 0.625 $spacing-unit * 1.25;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    background-color: $bg-color;
+    color: $white;
+    border-radius: 4px;
+    min-width: 100px;
+
+    &:hover {
+        background-color: $hover-bg-color;
+        transform: scale(1.05);
+    }
+}
+
+@mixin form-field-style {
+    margin-bottom: $form-field-spacing-unit !important;
+    width: 100% !important;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   Transporter Booking — VIN Entry Toggle
+══════════════════════════════════════════════════════ */
+
+app-transporter-booking .vin-entry-toggle {
+  display: inline-flex;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 0;
+  gap: 0;
+  border: 1.5px solid #e0e0e0;
+  overflow: hidden;
+}
+
+app-transporter-booking .vin-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 28px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #555555;
+  background: #ffffff;
+  border: none;
+  border-right: 1.5px solid #e0e0e0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  outline: none;
+  font-family: inherit;
+  line-height: 1;
+  min-width: 160px;
+}
+
+app-transporter-booking .vin-toggle-btn:last-child {
+  border-right: none;
+}
+
+app-transporter-booking .vin-toggle-btn mat-icon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+  line-height: 18px;
+  color: inherit;
+}
+
+/* Active — solid orange fill */
+app-transporter-booking .vin-toggle-btn.active {
+  background: #ff5500;
+  color: #ffffff;
+}
+
+app-transporter-booking .vin-toggle-btn.active mat-icon {
+  color: #ffffff;
+}
+
+/* Hover on inactive */
+app-transporter-booking .vin-toggle-btn:not(.active):hover {
+  background: #fff3ee;
+  color: #ff5500;
+}
+
+/* ══════════════════════════════════════════════════════
+   Excel Upload Box
+══════════════════════════════════════════════════════ */
+
+app-transporter-booking .upload-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #888;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+app-transporter-booking .vin-excel-upload-box {
+  border: 2px dashed #d0d0d0;
+  border-radius: 10px;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+// app-transporter-booking .excel-upload-box:hover {
+//   border-color: #ff5500;
+//   background: #fff8f5;
+// }
+
+app-transporter-booking .upload-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  cursor: pointer;
+  position: relative;
+}
+
+app-transporter-booking .upload-icon {
+  font-size: 36px;
+  height: 36px;
+  width: 36px;
+  line-height: 36px;
+  color: #ff5500;
+  flex-shrink: 0;
+}
+
+app-transporter-booking .upload-text {
+  flex: 1;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+app-transporter-booking .upload-text .file-name {
+  color: #333;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+app-transporter-booking .clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+app-transporter-booking .upload-box-error {
+  border-color: #f44336;
+  background: #fff8f8;
+}
+
+/* ══════════════════════════════════════════════════════
+   Inline validation error
+══════════════════════════════════════════════════════ */
+
+app-transporter-booking .vin-validation-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: #f44336;
+}
+
+app-transporter-booking .vin-validation-error mat-icon {
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+  line-height: 16px;
+}

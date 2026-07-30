@@ -1,0 +1,20 @@
+<footer class="footerStyle" *ngIf="isLoggedIn$ | async as isLoggedIn">
+  <div class="container-fluid"
+    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; padding: 10px 15px;">
+
+    <p class="copyright">
+      © {{ currentDate | date: "yyyy" }}
+      <span class="system-name">GATIVRA-TOS RO-RO</span>
+      <span class="divider">|</span>
+      <a href="https://www.surajinformatics.com/" class="developer-link">
+        <i class="material-icons">code</i>
+        Developed By Suraj Informatics Pvt. Ltd.
+      </a>
+    </p>
+    <div style="line-height: 1;">
+      <img src="assets/PMS LOGO/Gativarpng.png" alt="GATIVRA-TOS RO-RO Logo"
+        style="width: 90px; height: 30px; display: block;">
+    </div>
+
+  </div>
+</footer>

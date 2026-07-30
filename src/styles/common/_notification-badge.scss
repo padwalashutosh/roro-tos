@@ -1,0 +1,105 @@
+.notification-badge {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  margin-right: 15px;
+
+  .mat-icon {
+    vertical-align: middle;
+  }
+
+  .dropdown-content {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: #fff;
+    min-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    border-radius: 4px;
+    margin-top: 5px;
+
+    .dropdown-header {
+      padding: 10px;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+
+      h5 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .close-btn {
+        cursor: pointer;
+        font-size: 18px;
+        padding: 0 5px;
+      }
+    }
+
+    .dropdown-item {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      &:hover {
+        background-color: #f5f9ff;
+      }
+
+      .vessel-info {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 200px;
+      }
+
+      .status-badge {
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+
+        &.status-draft {
+          background-color: #fff3cd;
+          color: #856404;
+        }
+
+        &.status-amended {
+          background-color: #e2e3e5;
+          color: #383d41;
+        }
+
+        &.status-submitted {
+          background-color: #d4edda;
+          color: #155724;
+        }
+
+        &.status-waiting {
+          background-color: #757575;
+        }
+
+        &.status-called {
+          background-color: #0288D1;
+        }
+
+        &.status-entered {
+          background-color: #F57C00;
+        }
+
+        &.status-completed {
+          background-color: #4CAF50;
+        }
+
+        &.status-cancelled {
+          background-color: #D32F2F;
+        }
+      }
+    }
+  }
+}

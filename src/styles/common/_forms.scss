@@ -1,0 +1,191 @@
+.form-field {
+    @include form-field-style;
+}
+
+mat-icon.mat-icon.clear-icon {
+    position: absolute;
+    right: 0;
+    top: 19px;
+    cursor: pointer;
+    color: rgba(0, 0, 0, 0.54);
+    font-size: 18px;
+}
+
+/* Form Actions (Exclude CC and Show Button) */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    /* Align items vertically */
+    gap: 20px;
+    /* Add gap between checkbox and button */
+}
+
+/* Exclude CC Checkbox */
+.exclude-cc-checkbox {
+    margin-right: 16px;
+    /* Add space between checkbox and button */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+
+    h5 {
+        margin: 0;
+        font-weight: 500;
+        color: #333;
+    }
+}
+
+.panel-title {
+    color: #F47C2C;
+    font-size: 1rem !important;
+    margin-bottom: 1.20rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.panel-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #efa472, #F47C2C);
+    border-radius: 3px;
+}
+
+mat-tab-group {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4. Make tab body wrapper take the rest of the space */
+.mat-mdc-tab-body-wrapper {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 5. Allow only tab content to scroll */
+.mat-mdc-tab-body-content {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 8px;
+    /* optional, to prevent scrollbar overlap */
+}
+
+.city-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #F47C2C;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.date-time-container {
+    display: flex;
+    align-items: flex-start;
+    /* Changed from center to align errors properly */
+    gap: 10px;
+    margin-bottom: 8px;
+    /* Space between inputs and combined error */
+}
+
+.date-time-container mat-form-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.date-time-error {
+    margin-top: -8px;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.no-data-set-message p {
+    text-align: center;
+    font-weight: bold;
+    margin: 0;
+    padding: 12px;
+    color: #333;
+    font-size: 14px;
+}
+
+.no-data-set-message {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    margin: 16px 0;
+    padding: 0;
+}
+
+.no-data-set-message mat-icon {
+    vertical-align: middle;
+    margin-right: 8px;
+    color: #4dc6cf;
+}
+
+.maxWidth {
+    max-width: 1600px;
+}
+
+.upload-label {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.excel-upload-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.upload-area {
+    border: 2px dashed #cfd8dc;
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.25s;
+    background: #fafafa;
+}
+
+.upload-area:hover {
+    border-color: #26a69a;
+    background: #f1fbfa;
+}
+
+.upload-icon {
+    color: #26a69a;
+    font-size: 28px;
+}
+
+.upload-text {
+    font-size: 14px;
+    color: #555;
+}
+
+.file-name {
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.clear-btn {
+    background: #fff;
+    border-radius: 50%;
+}

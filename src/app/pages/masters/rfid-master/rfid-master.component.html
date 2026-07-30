@@ -1,0 +1,247 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Tag Master</h4>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <form [formGroup]="rfidMasterForm" class="form" autocomplete="off">
+                            <div class="row">
+
+                                <!-- UWB Tag ID -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Tag ID</mat-label>
+                                        <input matInput formControlName="tagId" maxlength="20" appTrim
+                                            appUppercase required>
+                                        <mat-error *ngIf="rfidMasterForm.get('tagId')?.hasError('required')">
+                                            UWB Tag ID is required
+                                        </mat-error>
+                                        <mat-error *ngIf="rfidMasterForm.get('tagId')?.hasError('pattern')">
+                                            Only letters & numbers allowed
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Tag Type - popup style -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Tag Type</mat-label>
+                                        <input type="text" matInput formControlName="tagType" readonly>
+                                        <button mat-icon-button matSuffix color="primary"
+                                            (click)="openTagTypePopup()" type="button"
+                                            matTooltip="Select Tag Type">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <!-- Clear Button -->
+                                        <button *ngIf="rfidMasterForm.get('tagType').value" mat-icon-button matSuffix
+                                            color="warn" (click)="clearTagType()" type="button"
+                                            matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="rfidMasterForm.get('tagType')?.hasError('required')">
+                                            Tag Type is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Tag Status - popup style -->
+                                <!-- <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Tag Status</mat-label>
+                                        <input type="text" matInput formControlName="tagStatus" readonly>
+                                        <button mat-icon-button matSuffix color="primary"
+                                            (click)="openTagStatusPopup()" type="button"
+                                            matTooltip="Select Tag Status">
+                                            <mat-icon>search</mat-icon>
+                                        </button> -->
+                                        <!-- Clear Button -->
+                                        <!-- <button *ngIf="rfidMasterForm.get('tagStatus').value" mat-icon-button matSuffix
+                                            color="warn" (click)="clearTagStatus()" type="button"
+                                            matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="rfidMasterForm.get('tagStatus')?.hasError('required')">
+                                            Tag Status is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div> -->
+
+                                <!-- Assigned VIN -->
+                                <!-- <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Assigned VIN</mat-label>
+                                        <input matInput formControlName="assignedVin" maxlength="17" appTrim appUppercase>
+                                        <mat-error *ngIf="rfidMasterForm.get('assignedVin')?.hasError('required')">
+                                            VIN required when status is Assigned
+                                        </mat-error>
+                                        <mat-error *ngIf="rfidMasterForm.get('assignedVin')?.hasError('minlength')">
+                                            VIN must be 17 characters
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div> -->
+
+                                <!-- Status (Edit Mode Only) - using isActive -->
+                                <div class="col-sm-4" *ngIf="isEditMode">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="isActive" required>
+                                            <mat-option [value]="true">Active</mat-option>
+                                            <mat-option [value]="false">Inactive</mat-option>
+                                        </mat-select>
+                                        <mat-error *ngIf="rfidMasterForm.get('isActive')?.hasError('required')">
+                                            Status is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="saveRfidMaster()">
+                                    <mat-icon>save</mat-icon> {{ isEditMode ? 'Update' : 'Save' }}
+                                </button>
+                                <button mat-raised-button type="button" class="button button--warn"
+                                    (click)="closeForm()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Tag ID / VIN</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option [value]="true">Active</mat-option>
+                                                <mat-option [value]="false">Inactive</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table Section -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="tagId">
+                                    <th mat-header-cell *matHeaderCellDef> Tag ID</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.tagId)">
+                                        {{ element.tagId }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="tagType">
+                                    <th mat-header-cell *matHeaderCellDef>Tag Type</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.tagType?.name)">
+                                        {{ element.tagType?.code }} - {{ element.tagType?.name }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="tagStatus">
+                                    <th mat-header-cell *matHeaderCellDef>Tag Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="status-badge" 
+                                              [class.active]="element.tagStatus?.name === 'Available'"
+                                              [class.inactive]="element.tagStatus?.name === 'Damaged'"
+                                              [class.assigned]="element.tagStatus?.name === 'Assigned'">
+                                            {{ element.tagStatus?.code }} - {{ element.tagStatus?.name }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="assignedVin">
+                                    <th mat-header-cell *matHeaderCellDef>Assigned VIN</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.assignedVin)">
+                                        {{ element.assignedVin || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span *ngIf="element?.isActive !== null" class="status-badge"
+                                            [class.active]="element.isActive === true"
+                                            [class.inactive]="element.isActive === false">
+                                            {{ element.isActive ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="inline-action-buttons">
+                                            <button type="button" mat-icon-button color="primary"
+                                                (click)="editForm(element)">
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button type="button" mat-icon-button color="warn"
+                                                (click)="deleteRfidMaster(element)">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No UWB tags found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

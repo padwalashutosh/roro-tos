@@ -1,0 +1,49 @@
+<nav class="navbar-container">
+  <div class="navbar-profile">
+    <div class="profile-trigger" id="profile2">
+      <div class="profile-avatar">
+        <img src="assets/fitness/download.svg" alt="Admin" class="user-avatar">
+      </div>
+      <div class="profile-info">
+        <span class="profile-name">{{userName}}</span>
+        <span class="profile-role">{{roleName}}</span>
+      </div>
+      <div class="dropdown-indicator">
+        <img src="assets/images/angle-down.svg" alt="Menu" class="dropdown-icon">
+      </div>
+    </div>
+    
+    <div class="profile-dropdown-menu">
+      <!-- <div class="dropdown-header">
+        <div class="header-avatar">
+          <img src="assets/fitness/download.svg" alt="Admin" class="user-avatar">
+        </div>
+        <div class="header-info">
+          <span class="header-name">{{userName}}</span>
+    
+        </div>
+      </div> -->
+      
+      <div class="dropdown-divider"></div>
+      
+      <ul class="dropdown-list">
+        <li class="dropdown-item">
+          <a (click)="onUserHomePage()" class="menu-link">
+            <div class="menu-icon">
+              <img src="assets/navbar profile icons/door-home-home-page-homepage-house-svgrepo-com.svg" alt="Home" class="menu-image">
+            </div>
+            <span class="menu-text">Home Page</span>
+          </a>
+        </li>
+        <li class="dropdown-item">
+          <a (click)="onLogOut()" class="menu-link">
+            <div class="menu-icon">
+              <img src="assets/navbar profile icons/logout-svgrepo-com.svg" alt="Logout" class="menu-image">
+            </div>
+            <span class="menu-text">Logout</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

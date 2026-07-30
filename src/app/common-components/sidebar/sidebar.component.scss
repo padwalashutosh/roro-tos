@@ -1,0 +1,32 @@
+.sidebar-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 10px 12px;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.logo-image {
+  width: 130px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.sidebar-bottom-logo {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.bottom-logo-image {
+  width: 90px;
+  height: 30px;
+  object-fit: contain;
+}

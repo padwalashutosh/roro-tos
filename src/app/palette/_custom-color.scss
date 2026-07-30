@@ -1,0 +1,98 @@
+// 1. Import Angular Material theming
+@use '@angular/material' as mat;
+
+// 2. Define custom typography
+$custom-typography: mat.define-typography-config($font-family: 'Open Sans, sans-serif',
+        $headline-1: mat.define-typography-level(96px, 96px, 300),
+        $headline-2: mat.define-typography-level(60px, 60px, 300),
+        $headline-3: mat.define-typography-level(48px, 48px, 400),
+        $headline-4: mat.define-typography-level(34px, 34px, 400),
+        $headline-5: mat.define-typography-level(24px, 24px, 400),
+        $headline-6: mat.define-typography-level(20px, 20px, 500),
+        $subtitle-1: mat.define-typography-level(16px, 24px, 400),
+        $subtitle-2: mat.define-typography-level(14px, 24px, 500),
+        $body-1: mat.define-typography-level(16px, 24px, 400),
+        $body-2: mat.define-typography-level(14px, 20px, 400),
+        $button: mat.define-typography-level(14px, 14px, 500),
+        $caption: mat.define-typography-level(12px, 20px, 400),
+        $overline: mat.define-typography-level(10px, 16px, 400),
+    );
+
+// 3. Define a custom palette based on your color (#27949c)
+$custom-primary-palette: (
+    50: #e2f6fb,
+    100: #b8e6f3,
+    200: #89d5eb,
+    300: #5ac4e2,
+    400: #3bb7da,
+    500: #36a8cd, // Main primary color
+    600: #3097b8,
+    700: #2a85a3,
+    800: #24748e,
+    900: #18556a,
+    contrast: (50: rgba(black, 0.87),
+        100: rgba(black, 0.87),
+        200: rgba(black, 0.87),
+        300: white,
+        400: white,
+        500: white, // Text color on main color
+        600: white,
+        700: white,
+        800: white,
+        900: white)
+);
+
+// 4. Define color palettes
+$primary-palette: mat.define-palette($custom-primary-palette);
+$accent-palette: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+$warn-palette: mat.define-palette(mat.$red-palette);
+
+// 5. Create theme
+$theme: mat.define-light-theme((color: (primary: $primary-palette,
+                accent: $accent-palette,
+                warn: $warn-palette,
+            ),
+            typography: $custom-typography,
+        ));
+
+// 6. Apply theme and Include core styles
+@include mat.core();
+@include mat.all-component-themes($theme);
+@include mat.typography-hierarchy($custom-typography);
+@include mat.all-component-densities(-4.5);
+@include mat.button-density(0);
+@include mat.icon-button-density(-4);
+
+/* Global scrollbars*/
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+
+    &-track {
+        background: map-get($custom-primary-palette, 50);
+        border-radius: 4px;
+    }
+
+    &-thumb {
+        background: map-get($custom-primary-palette, 500);
+        border-radius: 4px;
+
+        &:hover {
+            background: map-get($custom-primary-palette, 400);
+        }
+    }
+}
+
+/* Firefox support */
+* {
+    scrollbar-width: thin;
+    scrollbar-color:
+        map-get($custom-primary-palette, 500) map-get($custom-primary-palette, 50);
+}
+
+
+.row {
+    --bs-gutter-x: 0.9rem !important;
+    margin-right: calc(-.5 * var(--bs-gutter-x)) !important;
+    margin-left: calc(-.5 * var(--bs-gutter-x)) !important;
+}

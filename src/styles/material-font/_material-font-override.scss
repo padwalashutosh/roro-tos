@@ -1,0 +1,13 @@
+@mixin preserve-icons {
+  .mat-icon,
+  .mdc-button__icon,
+  .mdc-list-item__start,
+  .mdc-list-item__end,
+  .mdc-text-field__icon,
+  .mdc-select__icon,
+  .mdc-tab__icon {
+    font-family: 'Material Icons' !important;
+  }
+}
+
+@include preserve-icons;

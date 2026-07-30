@@ -1,0 +1,175 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Vehicle Master</h4>
+                    </div>
+                </div>
+
+                <!-- ── Upload Card ────────────────────────────────────────────── -->
+                <div class="card">
+                    <div class="card__body">
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label class="upload-label">Upload Vehicle Excel</label>
+                                <div class="excel-upload-box">
+                                    <input type="file" accept=".xlsx,.xls" #fileInput (change)="onFileUpload($event)"
+                                        hidden>
+                                    <div class="upload-area" (click)="fileInput.click()">
+                                        <mat-icon class="upload-icon">upload_file</mat-icon>
+                                        <div class="upload-text">
+                                            <span *ngIf="!selectedFileName">Click to upload Excel file</span>
+                                            <span *ngIf="selectedFileName" class="file-name">
+                                                {{ selectedFileName }}
+                                            </span>
+                                        </div>
+                                        <button *ngIf="selectedFileName" mat-icon-button color="warn" class="clear-btn"
+                                            (click)="clearFile(fileInput); $event.stopPropagation()" type="button"
+                                            matTooltip="Remove file">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button mat-raised-button type="button" class="button button--primary"
+                                (click)="downloadTemplate()">
+                                <mat-icon>download</mat-icon>
+                                Excel Template
+                            </button>
+                            <button mat-raised-button type="button" class="button button--primary" (click)="save()">
+                                <mat-icon>save</mat-icon> Save
+                            </button>
+                            <button mat-raised-button type="button" class="button button--warn" (click)="reset()">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ── Search + Table Card ─────────────────────────────────────── -->
+                <div class="card">
+                    <div class="card__body">
+
+                        <form [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search Make / Model / Color / VIN</mat-label>
+                                            <input matInput formControlName="searchQuery">
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option [value]="true">Active</mat-option>
+                                                <mat-option [value]="false">Inactive</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <!-- Sr No -->
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- VIN Number -->
+                                <ng-container matColumnDef="vinNumber">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let e">{{ e.vin || '—' }}</td>
+                                </ng-container>
+
+                                <!-- Make -->
+                                <ng-container matColumnDef="make">
+                                    <th mat-header-cell *matHeaderCellDef>Make</th>
+                                    <td mat-cell *matCellDef="let e">{{ e.make?.name || '—' }}</td>
+                                </ng-container>
+
+                                <!-- Model -->
+                                <ng-container matColumnDef="model">
+                                    <th mat-header-cell *matHeaderCellDef>Model</th>
+                                    <td mat-cell *matCellDef="let e">{{ e.model?.name || '—' }}</td>
+                                </ng-container>
+
+                                <!-- Color -->
+                                <!-- <ng-container matColumnDef="color">
+                                    <th mat-header-cell *matHeaderCellDef>Color</th>
+                                    <td mat-cell *matCellDef="let e">{{ e.color || '—' }}</td>
+                                </ng-container> -->
+
+                                <!-- Variant -->
+                                <ng-container matColumnDef="variant">
+                                    <th mat-header-cell *matHeaderCellDef>Variant</th>
+                                    <td mat-cell *matCellDef="let e">{{ e.variant?.name || '—' }}</td>
+                                </ng-container>
+
+                                <!-- Fuel Type -->
+                                <ng-container matColumnDef="fuelType">
+                                    <th mat-header-cell *matHeaderCellDef>Fuel Type</th>
+                                    <td mat-cell *matCellDef="let e">{{ e.fuelType?.name || '—' }}</td>
+                                </ng-container>
+
+                                <!-- Transmission -->
+                                <ng-container matColumnDef="transmission">
+                                    <th mat-header-cell *matHeaderCellDef>Transmission</th>
+                                    <td mat-cell *matCellDef="let e">{{ e.transmission?.name || '—' }}</td>
+                                </ng-container>
+
+                                <!-- Status -->
+                                <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        <span *ngIf="e?.isActive !== null && e?.isActive !== undefined"
+                                            class="status-badge" [class.active]="e.isActive === true"
+                                            [class.inactive]="e.isActive === false">
+                                            {{ e.isActive ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                            </table>
+
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No vehicles found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,316 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <h4 class="card__title">PDI Inspection Report</h4>
+                </div>
+
+                <!-- ================= SEARCH & FILTER ================= -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+
+                                    <!-- Search Query -->
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Remark / Verified By</mat-label>
+                                            <input matInput formControlName="searchQuery">
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value"
+                                                (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <!-- Status Filter -->
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option value="true">Active</mat-option>
+                                                <mat-option value="false">Inactive</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- ── PDI Status Summary ──────────────────────────────── -->
+<div class="slot-summary-row">
+
+    <div class="slot-summary-card">
+        <span class="slot-summary-label">Completed</span>
+        <span class="slot-summary-value completed">{{ pdiCompleted }}</span>
+    </div>
+
+    <div class="slot-summary-divider"></div>
+
+    <div class="slot-summary-card">
+        <span class="slot-summary-label">Pending</span>
+        <span class="slot-summary-value inprogress">{{ pdiPending }}</span>
+    </div>
+
+    <div class="slot-summary-divider"></div>
+
+    <div class="slot-summary-card">
+        <span class="slot-summary-label">On Hold</span>
+        <span class="slot-summary-value allocated">{{ pdiHold }}</span>
+    </div>
+
+</div>
+
+                        <!-- ================= TABLE ================= -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <!-- Sr No -->
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- PDI ID -->
+                                <ng-container matColumnDef="vin">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        {{ e.vehicleMasterDto?.vin }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Created By -->
+                                <!-- <ng-container matColumnDef="createdBy">
+                                    <th mat-header-cell *matHeaderCellDef>Created By</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        {{ e.preDeliveryInspectionDto?.createdBy?.firstName }}
+                                        {{ e.preDeliveryInspectionDto?.createdBy?.lastName }}
+                                    </td>
+                                </ng-container> -->
+
+                                <!-- Created On -->
+                                <!-- <ng-container matColumnDef="createdOn">
+                                    <th mat-header-cell *matHeaderCellDef>Created On</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        {{ e.preDeliveryInspectionDto?.createdOn | date:'dd-MM-yyyy HH:mm' }}
+                                    </td>
+                                </ng-container> -->
+
+                                <!-- Verified By -->
+                                <ng-container matColumnDef="verifiedByName">
+                                    <th mat-header-cell *matHeaderCellDef>Verified By</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        {{ e.preDeliveryInspectionDto?.verifiedByName || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Remark -->
+                                <ng-container matColumnDef="remark">
+                                    <th mat-header-cell *matHeaderCellDef>Remark</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        {{ e.preDeliveryInspectionDto?.remark || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Status (isActive) -->
+                                <!-- <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef>Inspection Status</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        <span class="status-badge"
+                                            [class.active]="e.preDeliveryInspectionDto?.status === true"
+                                            [class.inactive]="e.preDeliveryInspectionDto?.status === false">
+                                            {{ e.preDeliveryInspectionDto?.status ? 'Completed' : 'Pending' }}
+                                        </span>
+                                    </td>
+                                </ng-container> -->
+
+                                <!-- Is Active -->
+                                <ng-container matColumnDef="isActive">
+                                    <th mat-header-cell *matHeaderCellDef>Active</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        <span class="status-badge"
+                                            [class.active]="e.preDeliveryInspectionDto?.isActive === true"
+                                            [class.inactive]="e.preDeliveryInspectionDto?.isActive === false">
+                                            {{ e.preDeliveryInspectionDto?.isActive ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <!-- Photos -->
+                               <!-- Actions -->
+<ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Action</th>
+    <td mat-cell *matCellDef="let e">
+        <button mat-icon-button class="action-icon-btn view-btn"
+            matTooltip="View"
+            (click)="viewRecord(e)">
+            <mat-icon>visibility</mat-icon>
+        </button>
+    </td>
+</ng-container>
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                            </table>
+
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No PDI records found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator
+                            [length]="totalRows"
+                            [pageIndex]="currentPage"
+                            [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions"
+                            (page)="pageChanged($event)"
+                            aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= VIEW MODAL ================= -->
+
+<!-- ================= MAIN VIEW MODAL ================= -->
+
+<div class="custom-modal-backdrop" *ngIf="showViewModal">
+
+    <div class="custom-modal">
+
+        <!-- HEADER -->
+        <div class="custom-modal-header">
+
+            <h4>PDI Inspection Details</h4>
+
+            <button
+                class="close-btn"
+                (click)="closeModal()">
+
+                ✖
+
+            </button>
+
+        </div>
+
+        <!-- BODY -->
+        <div
+            class="custom-modal-body"
+            *ngIf="selectedPdi">
+
+       <!-- DETAILS -->
+<div class="details-grid">
+
+    <!-- VIN -->
+    <div class="detail-item">
+
+        <label>VIN</label>
+
+        <span>
+            {{ selectedPdi.vehicleMasterDto?.vin || '—' }}
+        </span>
+
+    </div>
+
+    <!-- VERIFIED BY -->
+    <div class="detail-item">
+
+        <label>Verified By</label>
+
+        <span>
+            {{ selectedPdi.preDeliveryInspectionDto?.verifiedByName || '—' }}
+        </span>
+
+    </div>
+
+</div>
+
+            <!-- ================= IMAGES ================= -->
+
+            <div class="image-section">
+
+                <h5>PDI Images</h5>
+
+                <!-- IMAGE GRID -->
+                <div
+                    class="image-grid"
+                    *ngIf="selectedPdi.pdiFilesDtos?.length > 0">
+
+                    <div
+                        class="image-card"
+                        *ngFor="let file of selectedPdi.pdiFilesDtos">
+
+                        <img
+                            class="thumbnail-image"
+                            [src]="getImageUrl(file.dmsDocumentDto?.documentId)"
+                            alt="PDI Image"
+                            (click)="selectedImage = getImageUrl(file.dmsDocumentDto?.documentId)">
+
+                        <div class="image-name">
+
+                            {{ file.dmsDocumentDto?.originalFileName }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- NO IMAGES -->
+                <div
+                    class="no-images"
+                    *ngIf="selectedPdi.pdiFilesDtos?.length === 0">
+
+                    No images available
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FULL SCREEN IMAGE PREVIEW ================= -->
+
+<div
+    class="big-image-preview"
+    *ngIf="selectedImage"
+    (wheel)="zoomImage($event)">
+
+    <!-- CLOSE BUTTON -->
+    <button
+        type="button"
+        class="close-preview-btn"
+        (click)="resetImageView()">
+
+        ✕
+
+    </button>
+
+    <!-- IMAGE -->
+    <img
+        [src]="selectedImage"
+        class="big-preview-image"
+
+        [style.transform]="'scale(' + imageZoom + ')'"
+
+        alt="Preview">
+
+</div>

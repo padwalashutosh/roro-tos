@@ -1,0 +1,27 @@
+/* Search input styles */
+.search-input {
+  .mat-form-field-suffix {
+    button {
+      margin-right: -8px;
+    }
+  }
+}
+
+/* Status badges */
+.status-badge {
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+
+  &.active {
+    background: #e6f6e6;
+    color: #28a745;;
+  }
+
+  &.inactive {
+    background: #f6e6e8;
+    color: #a7282e;;
+  }
+}

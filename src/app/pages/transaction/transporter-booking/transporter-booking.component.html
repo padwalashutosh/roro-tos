@@ -1,0 +1,502 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Transporter Booking</h4>
+                    </div>
+                </div>
+
+                <!-- Form Section -->
+                <div class="card">
+                    <div class="card__body">
+                        <form [formGroup]="bookingForm" class="form" autocomplete="off">
+                            <div class="row">
+
+                                <!-- Trailer No - popup style -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Trailer No</mat-label>
+                                        <input type="text" matInput formControlName="trailerDisplay" readonly required>
+                                        <button mat-icon-button matSuffix color="primary" (click)="openTrailerPopup()"
+                                            type="button" matTooltip="Select Trailer" *ngIf="!isViewMode">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <button *ngIf="bookingForm.get('trailerDisplay')?.value && !isViewMode"
+                                            mat-icon-button matSuffix color="warn" (click)="clearTrailer()"
+                                            type="button" matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="bookingForm.get('trailerId')?.hasError('required')">
+                                            Trailer No is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Driver Name - popup style -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Driver Name</mat-label>
+                                        <input type="text" matInput formControlName="driverDisplay" readonly required>
+                                        <button mat-icon-button matSuffix color="primary" (click)="openDriverPopup()"
+                                            type="button" matTooltip="Select Driver" *ngIf="!isViewMode">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <button *ngIf="bookingForm.get('driverDisplay')?.value && !isViewMode"
+                                            mat-icon-button matSuffix color="warn" (click)="clearDriver()" type="button"
+                                            matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="bookingForm.get('driverId')?.hasError('required')">
+                                            Driver is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Helper Name -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Helper Name</mat-label>
+                                        <input matInput formControlName="helperName" maxlength="100" appTrim required>
+                                        <mat-error *ngIf="bookingForm.get('helperName')?.hasError('required')">
+                                            Helper Name is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Vehicle Port Entering Date & Time -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Vehicle Port Entering Date & Time</mat-label>
+                                        <input matInput [ngxMatDatetimePicker]="portDateTimePicker"
+                                            formControlName="vehiclePortEnteringDateTime"
+                                            placeholder="Select Date & Time" readonly required [min]="minDateTime">
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="bookingForm.get('vehiclePortEnteringDateTime')?.value"
+                                                mat-icon-button color="warn"
+                                                (click)="bookingForm.get('vehiclePortEnteringDateTime')?.setValue(null)"
+                                                type="button" matTooltip="Clear Date & Time">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                            <ngx-mat-datepicker-toggle matSuffix
+                                                [for]="portDateTimePicker"></ngx-mat-datepicker-toggle>
+                                            <ngx-mat-datetime-picker #portDateTimePicker [showSeconds]="false"
+                                                [defaultTime]="[0,0]" [enableMeridian]="false">
+                                                <ngx-mat-datepicker-actions>
+                                                    <button mat-button ngxMatDatepickerCancel>Cancel</button>
+                                                    <button mat-raised-button color="primary"
+                                                        ngxMatDatepickerApply>Apply</button>
+                                                </ngx-mat-datepicker-actions>
+                                            </ngx-mat-datetime-picker>
+                                        </span>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to select date &
+                                            time</mat-hint>
+                                        <mat-error
+                                            *ngIf="bookingForm.get('vehiclePortEnteringDateTime')?.hasError('required')">
+                                            Vehicle Port Entering Date & Time is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Total Nos of Vehicles -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Total Nos of Vehicles</mat-label>
+                                        <input matInput formControlName="totalNosOfVehicles" type="number" min="1"
+                                            appNumbersOnly required>
+                                        <mat-error *ngIf="bookingForm.get('totalNosOfVehicles')?.hasError('required')">
+                                            Total Nos of Vehicles is required
+                                        </mat-error>
+                                        <mat-error *ngIf="bookingForm.get('totalNosOfVehicles')?.hasError('min')">
+                                            Minimum value is 1
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Vehicle Block For Trip (auto-filled, disabled) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Vehicle Block For Trip</mat-label>
+                                        <input matInput formControlName="vehicleBlockForTrip" readonly>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- ══════════════════════════════════════════════════
+                                     VIN Details Section
+                                ══════════════════════════════════════════════════ -->
+                                <div class="panel-title panel-title-City">VIN Details</div>
+
+                                <!-- ── No count entered yet ── -->
+                                <ng-container
+                                    *ngIf="!bookingForm.get('totalNosOfVehicles')?.value || bookingForm.get('totalNosOfVehicles')?.value < 1">
+                                    <div class="no-data-set-message">
+                                        <p>
+                                            <mat-icon>info</mat-icon> VIN not available
+                                            <br>
+                                            <span class="hint-text">Please enter Total Nos of Vehicles above to add VIN
+                                                rows</span>
+                                        </p>
+                                    </div>
+                                </ng-container>
+
+                                <!-- ── Count entered + ADD mode: show Manual / Excel toggle ── -->
+                                <ng-container
+                                    *ngIf="!isEditMode && !isViewMode && bookingForm.get('totalNosOfVehicles')?.value >= 1">
+
+                                    <!-- Toggle buttons — themed to match project -->
+                                    <div class="col-12 mb-3">
+                                        <div class="vin-entry-toggle">
+                                            <button type="button" class="vin-toggle-btn"
+                                                [class.active]="vinEntryMode === 'manual'"
+                                                (click)="setVinEntryMode('manual')">
+                                                <mat-icon>edit</mat-icon>
+                                                Manual Entry
+                                            </button>
+                                            <button type="button" class="vin-toggle-btn"
+                                                [class.active]="vinEntryMode === 'excel'"
+                                                (click)="setVinEntryMode('excel')">
+                                                <mat-icon>upload_file</mat-icon>
+                                                Upload Excel
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- ── MANUAL mode: VIN rows (only after user clicks Manual Entry) ── -->
+                                    <ng-container *ngIf="vinEntryMode === 'manual'">
+                                        <div class="city-section"
+                                            *ngFor="let cityGroup of citiesFormArray.controls; let i = index"
+                                            [formGroup]="getCityFormGroup(i)">
+                                            <div class="city-header">
+                                                <div class="city-badge">{{i + 1}}</div>
+                                            </div>
+
+                                            <div class="row g-2">
+                                                <div class="col-sm">
+                                                    <mat-form-field class="form-field readonly-field">
+                                                        <mat-label>VIN</mat-label>
+                                                        <input type="text" matInput formControlName="vinDisplay"
+                                                            readonly required>
+                                                        <span matSuffix class="suffix-buttons">
+                                                            <button mat-icon-button color="primary"
+                                                                (click)="openVehiclePopup(i)" type="button"
+                                                                matTooltip="Select VIN">
+                                                                <mat-icon>search</mat-icon>
+                                                            </button>
+                                                            <button *ngIf="cityGroup.get('vinDisplay')?.value"
+                                                                mat-icon-button color="warn" (click)="clearVehicle(i)"
+                                                                type="button" matTooltip="Clear Selection">
+                                                                <mat-icon>close</mat-icon>
+                                                            </button>
+                                                        </span>
+                                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to
+                                                            choose</mat-hint>
+                                                        <mat-error
+                                                            *ngIf="cityGroup.get('vehicleId')?.hasError('required')">
+                                                            VIN is required
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+
+                                                <div class="col-sm">
+                                                    <mat-form-field class="form-field">
+                                                        <mat-label>Make</mat-label>
+                                                        <input matInput formControlName="make" readonly>
+                                                    </mat-form-field>
+                                                </div>
+
+                                                <div class="col-sm">
+                                                    <mat-form-field class="form-field">
+                                                        <mat-label>Model</mat-label>
+                                                        <input matInput formControlName="model" readonly>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Validation: shown when Save clicked without filling VINs -->
+                                        <div class="vin-validation-error"
+                                            *ngIf="showVinValidationError && vinEntryMode === 'manual'">
+                                            <mat-icon>error_outline</mat-icon>
+                                            Please select VIN for all rows before saving.
+                                        </div>
+                                    </ng-container>
+
+                                    <!-- ── EXCEL mode: file upload ── -->
+                                    <ng-container *ngIf="vinEntryMode === 'excel'">
+                                        <div class="col-sm-6">
+                                            <label class="upload-label">Upload VIN Excel</label>
+                                            <div class="excel-upload-box vin-excel-upload-box"
+                                                [class.upload-box-error]="showExcelValidationError && !excelFileName">
+                                                <input type="file" accept=".xlsx,.xls" #vinExcelFileInput
+                                                    (change)="onExcelFileSelected($event)" hidden>
+                                                <div class="upload-area" (click)="vinExcelFileInput.click()">
+                                                    <mat-icon class="upload-icon">upload_file</mat-icon>
+                                                    <div class="upload-text">
+                                                        <span *ngIf="!excelFileName">Click to upload Excel file</span>
+                                                        <span *ngIf="excelFileName" class="file-name">
+                                                            {{ excelFileName }}
+                                                        </span>
+                                                    </div>
+                                                    <button *ngIf="excelFileName" mat-icon-button color="warn"
+                                                        class="clear-btn"
+                                                        (click)="clearExcelFile(); $event.stopPropagation()"
+                                                        type="button" matTooltip="Remove file">
+                                                        <mat-icon>close</mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <!-- Validation error below upload box -->
+                                            <div class="vin-validation-error"
+                                                *ngIf="showExcelValidationError && !excelFileName">
+                                                <mat-icon>error_outline</mat-icon>
+                                                Please select an Excel file to upload.
+                                            </div>
+                                        </div>
+                                    </ng-container>
+
+                                </ng-container>
+
+                                <!-- ── EDIT or VIEW mode: always show VIN rows (no toggle) ── -->
+                                <ng-container
+                                    *ngIf="(isEditMode || isViewMode) && bookingForm.get('totalNosOfVehicles')?.value >= 1">
+                                    <div class="city-section"
+                                        *ngFor="let cityGroup of citiesFormArray.controls; let i = index"
+                                        [formGroup]="getCityFormGroup(i)">
+                                        <div class="city-header">
+                                            <div class="city-badge">{{i + 1}}</div>
+                                        </div>
+
+                                        <div class="row g-2">
+                                            <div class="col-sm">
+                                                <mat-form-field class="form-field readonly-field">
+                                                    <mat-label>VIN</mat-label>
+                                                    <input type="text" matInput formControlName="vinDisplay" readonly
+                                                        required>
+                                                    <span matSuffix class="suffix-buttons">
+                                                        <button mat-icon-button color="primary"
+                                                            (click)="openVehiclePopup(i)" type="button"
+                                                            matTooltip="Select VIN" *ngIf="!isViewMode">
+                                                            <mat-icon>search</mat-icon>
+                                                        </button>
+                                                        <button
+                                                            *ngIf="cityGroup.get('vinDisplay')?.value && !isViewMode"
+                                                            mat-icon-button color="warn" (click)="clearVehicle(i)"
+                                                            type="button" matTooltip="Clear Selection">
+                                                            <mat-icon>close</mat-icon>
+                                                        </button>
+                                                    </span>
+                                                    <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to
+                                                        choose</mat-hint>
+                                                    <mat-error *ngIf="cityGroup.get('vehicleId')?.hasError('required')">
+                                                        VIN is required
+                                                    </mat-error>
+                                                </mat-form-field>
+                                            </div>
+
+                                            <div class="col-sm">
+                                                <mat-form-field class="form-field">
+                                                    <mat-label>Make</mat-label>
+                                                    <input matInput formControlName="make" readonly>
+                                                </mat-form-field>
+                                            </div>
+
+                                            <div class="col-sm">
+                                                <mat-form-field class="form-field">
+                                                    <mat-label>Model</mat-label>
+                                                    <input matInput formControlName="model" readonly>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
+                            </div>
+                            <!-- /row -->
+
+                            <div class="form-actions">
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="downloadTemplate()">
+                                    <mat-icon>download</mat-icon>
+                                    Excel Template
+                                </button>
+                                <ng-container *ngIf="!isViewMode">
+                                    <button mat-raised-button class="button button--primary" type="button"
+                                        (click)="saveBooking()">
+                                        <mat-icon>save</mat-icon>{{isEditMode ? 'Update' : 'Save'}}
+                                    </button>
+                                </ng-container>
+                                <button mat-raised-button class="button button--warn" type="button"
+                                    (click)="closeForm()">
+                                    Cancel
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Search and Table Section -->
+                <div class="card mt-4">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Trailer No / Transporter / Driver</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-4 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option *ngFor="let status of tripStatusList"
+                                                    [value]="status.configurationDataId">
+                                                    {{ status.name }}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="trailerNo">
+                                    <th mat-header-cell *matHeaderCellDef>Trailer No</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.transpTripRegistrationsDto.trailer?.trailerNumber)">
+                                        {{element.transpTripRegistrationsDto.trailer?.trailerNumber || '-'}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="transporterName">
+                                    <th mat-header-cell *matHeaderCellDef>Transporter</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.transpTripRegistrationsDto.transporters?.companyName)">
+                                        {{element.transpTripRegistrationsDto.transporters?.companyName || '-'}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="driverName">
+                                    <th mat-header-cell *matHeaderCellDef>Driver Name</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.transpTripRegistrationsDto.driver?.driverName)">
+                                        {{element.transpTripRegistrationsDto.driver?.driverName || '-'}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="startDate">
+                                    <th mat-header-cell *matHeaderCellDef>Vehicle Port Entering Date</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.transpTripRegistrationsDto.vehiclePortEnteringDateTime)">
+                                        {{ element.transpTripRegistrationsDto.vehiclePortEnteringDateTime
+                                        ? (element.transpTripRegistrationsDto.vehiclePortEnteringDateTime |
+                                        date:'dd/MM/yyyy HH:mm')
+                                        : '-' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="tripStatus">
+                                    <th mat-header-cell *matHeaderCellDef>Trip Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="table-transaction-status-badge table-badge"
+                                            [class]="getTripStatusClass(element.transpTripRegistrationsDto.tripStatus?.code)">
+                                            {{ element.transpTripRegistrationsDto.tripStatus?.name || '-' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="isTripCancelled">
+                                    <th mat-header-cell *matHeaderCellDef>Cancelled</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="table-transaction-status-badge table-badge"
+                                            [class]="element.transpTripRegistrationsDto.isTripCancelled ? 'status-rejected' : 'status-registered'">
+                                            {{ element.transpTripRegistrationsDto.isTripCancelled ? 'Yes' : 'No' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="inline-action-buttons">
+                                            <ng-container
+                                                [ngSwitch]="element.transpTripRegistrationsDto.tripStatus?.code">
+
+                                                <!-- COMPLETED: view only -->
+                                                <ng-container *ngSwitchCase="'COMPLETED'">
+                                                    <button type="button" mat-icon-button color="primary"
+                                                        (click)="viewBooking(element)" matTooltip="View">
+                                                        <mat-icon>visibility</mat-icon>
+                                                    </button>
+                                                </ng-container>
+
+                                                <!-- IN_PROGRESS: view only -->
+                                                <ng-container *ngSwitchCase="'IN_PROGRESS'">
+                                                    <button type="button" mat-icon-button color="primary"
+                                                        (click)="viewBooking(element)" matTooltip="View">
+                                                        <mat-icon>visibility</mat-icon>
+                                                    </button>
+                                                </ng-container>
+
+                                                <!-- REGISTERED / others: edit + cancel -->
+                                                <ng-container *ngSwitchDefault>
+                                                    <button type="button" mat-icon-button color="primary"
+                                                        (click)="editBooking(element)" matTooltip="Edit">
+                                                        <mat-icon>edit</mat-icon>
+                                                    </button>
+                                                    <button type="button" mat-icon-button color="warn"
+                                                        (click)="cancelBooking(element)" matTooltip="Cancel">
+                                                        <mat-icon>delete</mat-icon>
+                                                    </button>
+                                                </ng-container>
+
+                                            </ng-container>
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="!dataSource?.data?.length" class="text-center p-4">
+                                <p>No bookings found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" showFirstLastButtons>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

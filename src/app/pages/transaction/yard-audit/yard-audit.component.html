@@ -1,0 +1,250 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Yard Audit</h4>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <form [formGroup]="yardAuditForm" class="form" autocomplete="off">
+                            <div class="row">
+
+                                <!-- Audit ID (Auto Generated) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Audit ID</mat-label>
+                                        <input type="text" matInput formControlName="auditId" readonly>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Auto generated</mat-hint>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Audit Date (Auto) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Audit Date</mat-label>
+                                        <input type="text" matInput formControlName="auditDate" readonly>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Auto generated</mat-hint>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Audit Type (Required) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Audit Type</mat-label>
+                                        <mat-select formControlName="auditType" required>
+                                            <mat-option value="RFID">RFID</mat-option>
+                                            <mat-option value="VIN">VIN</mat-option>
+                                        </mat-select>
+                                        <mat-error *ngIf="yardAuditForm.get('auditType')?.hasError('required')">
+                                            Audit Type is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Expected Count (Auto / System) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Expected Count</mat-label>
+                                        <input type="text" matInput formControlName="expectedCount" readonly>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">System generated</mat-hint>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Actual Count (Required - Scan Result) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Actual Count</mat-label>
+                                        <input matInput formControlName="actualCount" appTrim appNumbersOnly
+                                            maxlength="6" required>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Enter scan result</mat-hint>
+                                        <mat-error *ngIf="yardAuditForm.get('actualCount')?.hasError('required')">
+                                            Actual Count is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Mismatch Count (Auto Calculated) -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Mismatch Count</mat-label>
+                                        <input type="text" matInput formControlName="mismatchCount" readonly>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Auto calculated</mat-hint>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Status (Edit Mode Only) -->
+                                <div class="col-sm-4" *ngIf="isEditMode">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="status" required>
+                                            <mat-option [value]="true">Active</mat-option>
+                                            <mat-option [value]="false">Inactive</mat-option>
+                                        </mat-select>
+                                        <mat-error *ngIf="yardAuditForm.get('status')?.hasError('required')">
+                                            Status is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Remarks -->
+                                <!-- <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Remarks</mat-label>
+                                        <textarea matInput formControlName="remarks" appTrim rows="2"
+                                            maxlength="300"></textarea>
+                                        <mat-hint align="end">{{ yardAuditForm.get('remarks')?.value?.length || 0 }}/300</mat-hint>
+                                    </mat-form-field>
+                                </div> -->
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="saveAudit()">
+                                    <mat-icon>save</mat-icon>{{isEditMode ? 'Update' : 'Save'}}
+                                </button>
+                                <button mat-raised-button type="button" class="button button--warn"
+                                    (click)="closeForm()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Audit ID or Audit Type</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option [value]="true">Active</mat-option>
+                                                <mat-option [value]="false">Inactive</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table Section -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="auditId">
+                                    <th mat-header-cell *matHeaderCellDef>Audit ID</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.auditId)">
+                                        {{element.auditId}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="auditDate">
+                                    <th mat-header-cell *matHeaderCellDef>Audit Date</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.auditDate)">
+                                        {{element.auditDate | date:'dd-MM-yyyy HH:mm'}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="auditType">
+                                    <th mat-header-cell *matHeaderCellDef>Audit Type</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.auditType)">
+                                        {{element.auditType}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="expectedCount">
+                                    <th mat-header-cell *matHeaderCellDef>Expected Count</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.expectedCount)">
+                                        {{element.expectedCount}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actualCount">
+                                    <th mat-header-cell *matHeaderCellDef>Actual Count</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.actualCount)">
+                                        {{element.actualCount}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="mismatchCount">
+                                    <th mat-header-cell *matHeaderCellDef>Mismatch Count</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span [ngClass]="element.mismatchCount > 0 ? 'mismatch-badge' : 'match-badge'">
+                                            {{element.mismatchCount}}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span *ngIf="element?.status === true || element?.status === false"
+                                            class="status-badge" [class.active]="element.status === true"
+                                            [class.inactive]="element.status === false">
+                                            {{ element.status ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="inline-action-buttons">
+                                            <button type="button" mat-icon-button color="primary"
+                                                (click)="editForm(element)">
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button type="button" mat-icon-button color="warn"
+                                                (click)="deleteAudit(element)">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No data found</p>
+                            </div>
+                        </div>
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

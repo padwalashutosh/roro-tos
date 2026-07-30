@@ -1,0 +1,360 @@
+<div class="main-content">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+
+        <div class="card__header">
+          <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <h4 class="card__title mb-0">Vehicle Receiving (VIN Creation)</h4>
+          </div>
+        </div>
+
+        <!-- Form Panel -->
+        <div class="card">
+          <div class="card__body">
+            <form [formGroup]="vehicleReceivingForm" class="form" autocomplete="off">
+              <div class="row">
+
+                <!-- VIN -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>VIN</mat-label>
+                    <input matInput formControlName="vin" readonly required>
+                    <span matSuffix class="suffix-buttons">
+                      <button mat-icon-button color="primary" (click)="openVinPopup()" type="button"
+                        matTooltip="Select VIN">
+                        <mat-icon>search</mat-icon>
+                      </button>
+                      <button *ngIf="vehicleReceivingForm.get('vin')?.value" mat-icon-button color="warn"
+                        (click)="clearVinNo()" type="button" matTooltip="Clear">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    </span>
+                    <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                    <mat-error *ngIf="vehicleReceivingForm.get('vin')?.hasError('required')">
+                      VIN is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Make - Auto-populated from VIN (readonly) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Make </mat-label>
+                    <input type="text" matInput formControlName="make" readonly>
+
+                    <mat-error *ngIf="vehicleReceivingForm.get('make')?.hasError('required')">
+                      Make is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Model - Auto-populated from VIN (readonly) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Model </mat-label>
+                    <input type="text" matInput formControlName="model" readonly>
+
+                    <mat-error *ngIf="vehicleReceivingForm.get('model')?.hasError('required')">
+                      Model is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Color - Auto-populated from VIN (readonly) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Color</mat-label>
+                    <input type="text" matInput formControlName="color" readonly>
+
+                  </mat-form-field>
+                </div>
+
+                <!-- Trailer Ref - Searchable Dropdown (unchanged) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Trailer Ref </mat-label>
+                    <input type="text" matInput formControlName="trailerRef" readonly>
+                    <span matSuffix class="suffix-buttons">
+                      <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                        (click)="openTrailerRefPopup()" type="button" matTooltip="Select Trailer Ref">
+                        <mat-icon>search</mat-icon>
+                      </button>
+                      <!-- Clear Button -->
+                      <button *ngIf="!isViewMode && vehicleReceivingForm.get('trailerRef')?.value" mat-icon-button
+                        matSuffix color="warn" (click)="clearTrailerRef()" type="button" matTooltip="Clear Selection">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    </span>
+                    <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                      Tap icon to choose
+                    </mat-hint>
+                    <mat-error *ngIf="vehicleReceivingForm.get('trailerRef')?.hasError('required')">
+                      Trailer Ref is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Variant - Auto-populated from VIN (readonly) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Variant</mat-label>
+                    <input type="text" matInput formControlName="variant" readonly>
+
+                  </mat-form-field>
+                </div>
+
+                <!-- Fuel Type - Auto-populated from VIN (readonly) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Fuel Type </mat-label>
+                    <input type="text" matInput formControlName="fuelType" readonly>
+
+                    <mat-error *ngIf="vehicleReceivingForm.get('fuelType')?.hasError('required')">
+                      Fuel Type is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Transmission - Auto-populated from VIN (readonly) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Transmission</mat-label>
+                    <input type="text" matInput formControlName="transmission" readonly>
+
+                  </mat-form-field>
+                </div>
+
+                <!-- Engine No (unchanged) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Engine No </mat-label>
+                    <input matInput formControlName="engineNo" appTrim maxlength="50">
+                    <mat-error *ngIf="vehicleReceivingForm.get('engineNo')?.hasError('required')">
+                      Engine No is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Chassis No (unchanged) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Chassis No </mat-label>
+                    <input matInput formControlName="chassisNo" appTrim maxlength="50">
+                    <mat-error *ngIf="vehicleReceivingForm.get('chassisNo')?.hasError('required')">
+                      Chassis No is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Year of Manufacture - Auto-populated from VIN (readonly) -->
+                <!-- <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Year of Manufacture </mat-label>
+                    <input type="text" matInput formControlName="yearOfManufacture" readonly>
+                    
+                    <mat-error *ngIf="vehicleReceivingForm.get('yearOfManufacture')?.hasError('required')">
+                      Year of Manufacture is required
+                    </mat-error>
+                    <mat-error *ngIf="vehicleReceivingForm.get('yearOfManufacture')?.hasError('min') ||
+                                      vehicleReceivingForm.get('yearOfManufacture')?.hasError('max')">
+                      Enter a valid manufacturing year
+                    </mat-error>
+                  </mat-form-field>
+                </div> -->
+
+                <!-- Received Date - defaults to today (unchanged markup) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Received Date </mat-label>
+                    <input matInput [matDatepicker]="receivedDatePicker" formControlName="receivedDate"
+                      placeholder="Select received date" readonly>
+                    <span matSuffix class="suffix-buttons">
+                      <button *ngIf="!isViewMode && vehicleReceivingForm.get('receivedDate')?.value" mat-icon-button
+                        matSuffix color="warn" (click)="vehicleReceivingForm.get('receivedDate').setValue(null)"
+                        type="button" matTooltip="Clear Received Date">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                      <mat-datepicker-toggle matSuffix [for]="receivedDatePicker"></mat-datepicker-toggle>
+                      <mat-datepicker #receivedDatePicker></mat-datepicker>
+                    </span>
+                    <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                      Tap icon to select date
+                    </mat-hint>
+                    <mat-error *ngIf="vehicleReceivingForm.get('receivedDate')?.hasError('required')">
+                      Received Date is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Inspector Name (unchanged) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Inspector Name </mat-label>
+                    <input matInput formControlName="inspectorName" appTrim maxlength="100">
+                    <mat-error *ngIf="vehicleReceivingForm.get('inspectorName')?.hasError('required')">
+                      Inspector Name is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Remarks (unchanged) -->
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field" appearance="outline">
+                    <mat-label>Remarks</mat-label>
+                    <textarea matInput formControlName="remarks" appTrim rows="3" maxlength="300"></textarea>
+                    <mat-hint align="end">{{ vehicleReceivingForm.get('remarks')?.value?.length || 0 }}/300</mat-hint>
+                  </mat-form-field>
+                </div>
+
+              </div>
+
+              <div class="form-actions">
+                <button mat-raised-button type="button" class="button button--primary" (click)="saveVehicleReceiving()">
+                  <mat-icon>save</mat-icon>{{ isEditMode ? 'Update' : 'Save' }}
+                </button>
+                <button mat-raised-button type="button" class="button button--warn" (click)="closeForm()">
+                  Cancel
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Search & Table Panel -->
+        <div class="card">
+          <div class="card__body">
+            <form class="form" [formGroup]="searchForm" autocomplete="off">
+              <div class="search-form-container">
+                <div class="row align-items-center">
+                  <div class="col-12 col-md-8 mb-3 mb-md-0">
+                    <mat-form-field class="form-field search-input" appearance="outline">
+                      <mat-label>Search by VIN, Make, Model, Inspector Name</mat-label>
+                      <input matInput formControlName="searchQuery" appTrim>
+                      <span matSuffix class="suffix-buttons">
+                        <button mat-icon-button color="warn" *ngIf="searchForm.get('searchQuery')?.value"
+                          (click)="clearSearch()" matTooltip="Clear Search">
+                          <mat-icon>close</mat-icon>
+                        </button>
+                      </span>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <mat-form-field class="form-field">
+                      <mat-label>Status</mat-label>
+                      <mat-select formControlName="statusFilter">
+                        <mat-option value="">All</mat-option>
+                        <mat-option value="Received">Received</mat-option>
+                        <mat-option value="Inspected">Inspected</mat-option>
+                        <mat-option value="On Hold">On Hold</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Table -->
+            <div class="table__responsive">
+              <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                <ng-container matColumnDef="srno">
+                  <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                  <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                    {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="vin">
+                  <th mat-header-cell *matHeaderCellDef>VIN</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.vin)">
+                    <span style="font-family: monospace; font-size: 0.85rem; font-weight: 600;">
+                      {{ element.vin }}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="make">
+                  <th mat-header-cell *matHeaderCellDef>Make</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.make)">{{ element.make }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="model">
+                  <th mat-header-cell *matHeaderCellDef>Model</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.model)">{{ element.model }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="color">
+                  <th mat-header-cell *matHeaderCellDef>Color</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.color)">
+                    {{ element.color || '—' }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="trailerRef">
+                  <th mat-header-cell *matHeaderCellDef>Trailer Ref</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.trailerRef)">
+                    {{ element.trailerRef }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="fuelType">
+                  <th mat-header-cell *matHeaderCellDef>Fuel Type</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.fuelType)">
+                    {{ element.fuelType }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="receivedDate">
+                  <th mat-header-cell *matHeaderCellDef>Received Date</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.receivedDate)">
+                    {{ element.receivedDate | date:'dd/MM/yyyy' }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="status">
+                  <th mat-header-cell *matHeaderCellDef>Status</th>
+                  <td mat-cell *matCellDef="let element">
+                    <span class="table-transaction-status-badge table-badge" [class]="getStatusClass(element.status)"
+                      style="white-space: nowrap;">
+                      {{ element.status }}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let element">
+                    <span class="inline-action-buttons">
+                      <button mat-icon-button type="button" color="primary" (click)="editForm(element)"
+                        matTooltip="Edit">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button type="button" color="warn" (click)="deleteForm(element)"
+                        matTooltip="Delete">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </span>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+
+              <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center">
+                <p class="text-muted">No records found</p>
+              </div>
+            </div>
+
+            <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+              [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" showFirstLastButtons>
+            </mat-paginator>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,215 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Jetty Movement Control</h4>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+
+                        <form [formGroup]="jettyForm">
+
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>VIN </mat-label>
+                                        <input matInput formControlName="vin">
+                                        <mat-error *ngIf="jettyForm.get('vin')?.hasError('required')">
+                                            VIN is required
+                                        </mat-error>
+
+                                        <mat-error *ngIf="jettyForm.get('vin')?.hasError('minlength')">
+                                            Invalid VIN
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>UWB Scan </mat-label>
+                                        <input matInput formControlName="rfid">
+                                        <mat-error *ngIf="jettyForm.get('rfid')?.hasError('required')">
+                                            UWB is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Gate No </mat-label>
+                                        <input matInput formControlName="gateNo">
+                                        <mat-error *ngIf="jettyForm.get('gateNo')?.hasError('required')">
+                                            Gate No is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Exit Timestamp</mat-label>
+                                        <input matInput type="datetime-local" formControlName="exitTimestamp">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Vessel Allocated</mat-label>
+                                        <mat-select formControlName="vesselMapped">
+                                            <mat-option [value]="true">YES</mat-option>
+                                            <mat-option [value]="false">NO</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Wash Status</mat-label>
+                                        <mat-select formControlName="washDone">
+                                            <mat-option [value]="true">Completed</mat-option>
+                                            <mat-option [value]="false">Pending</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Vehicle HOLD Status</mat-label>
+                                        <mat-select formControlName="hold">
+                                            <mat-option [value]="false">Clear</mat-option>
+                                            <mat-option [value]="true">HOLD</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Jetty Lane</mat-label>
+                                        <input matInput formControlName="jettyLane">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Driver Name</mat-label>
+                                        <input matInput formControlName="driver">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Remarks</mat-label>
+                                        <input matInput formControlName="remarks">
+                                    </mat-form-field>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-actions">
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="authorizeExit()">
+                                    <mat-icon>save</mat-icon>{{ isEditMode ? 'Update' : 'Save' }}
+                                </button>
+                                <button mat-raised-button type="button" class="button button--warn"
+                                    (click)="reset()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+
+                            <div class="row mb-2">
+                                <div class="col-md-8">
+                                    <mat-form-field class="form-field" appearance="outline">
+                                        <mat-label>Search VIN, Gate, RFID</mat-label>
+                                        <input matInput formControlName="searchQuery">
+
+                                        <button *ngIf="searchForm.get('searchQuery')?.value" mat-icon-button matSuffix
+                                            (click)="clearSearch()">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-md-4">
+                                    <mat-form-field class="form-field" appearance="outline">
+                                        <mat-label>Wash Status</mat-label>
+                                        <mat-select formControlName="statusFilter">
+                                            <mat-option value="">All</mat-option>
+                                            <mat-option [value]="true">Completed</mat-option>
+                                            <mat-option [value]="false">Pending</mat-option>
+                                        </mat-select>
+
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </form>
+
+                        <table mat-table [dataSource]="filteredData">
+
+                            <ng-container matColumnDef="vin">
+                                <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                <td mat-cell *matCellDef="let e">{{e.vin}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="gate">
+                                <th mat-header-cell *matHeaderCellDef>Gate</th>
+                                <td mat-cell *matCellDef="let e">{{e.gateNo}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="rfid">
+                                <th mat-header-cell *matHeaderCellDef>UWB</th>
+                                <td mat-cell *matCellDef="let e">{{e.rfid}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="time">
+                                <th mat-header-cell *matHeaderCellDef>Exit Time</th>
+                                <td mat-cell *matCellDef="let e">{{ e.exitTimestamp ? (e.exitTimestamp | date:'dd-MM-yyyy HH:mm') : '-' }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="status">
+                                <th mat-header-cell *matHeaderCellDef>Wash Status</th>
+                                <td mat-cell *matCellDef="let e">{{e.status ? 'Completed' : 'Pending'}}
+                            </ng-container>
+
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                <td mat-cell *matCellDef="let element; let i=index">
+
+                                    <button mat-icon-button color="primary" (click)="edit(element)">
+                                        <mat-icon>edit</mat-icon>
+                                    </button>
+
+                                    <button mat-icon-button color="warn" (click)="delete(i)">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="cols"></tr>
+                            <tr mat-row *matRowDef="let row; columns: cols;"></tr>
+
+                        </table>
+                        <div *ngIf="!filteredData || filteredData.length === 0" class="text-center p-4">
+                            <p>No Jetty Movement Control found</p>
+                        </div>
+                    </div>
+                    <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                        [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page" showFirstLastButtons>
+                    </mat-paginator>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

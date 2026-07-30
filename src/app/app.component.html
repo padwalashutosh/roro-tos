@@ -1,0 +1,21 @@
+<div id="wrapper" class="mainDiv" style="transition: margin-left 0.3s ease">
+
+  <!-- ✅ Hide navbar when on login page -->
+  <app-full-nav-bar *ngIf="!isLoginPage"></app-full-nav-bar>
+
+  <div class="wrapper">
+    <router-outlet></router-outlet>
+    <div class="push"></div>
+  </div>
+
+  <!-- ✅ Hide footer when on login page -->
+  <div class="footer" *ngIf="!isLoginPage">
+    <app-footer></app-footer>
+  </div>
+
+</div>
+
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff"
+  type="ball-clip-rotate-multiple" [fullScreen]="true">
+  <p style="color: white"> Loading... </p>
+</ngx-spinner>

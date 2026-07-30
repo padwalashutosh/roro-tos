@@ -1,0 +1,278 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Workflow Step Master</h4>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="card">
+                    <div class="card__body">
+                        <form [formGroup]="workflowStepForm" class="form" autocomplete="off">
+                            <div class="row">
+
+                                <!-- Workflow Definition — popup style -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Workflow Definition</mat-label>
+                                        <input type="text" matInput formControlName="workflowDefinitionDisplay"
+                                            readonly>
+                                        <button mat-icon-button matSuffix color="primary"
+                                            (click)="openWorkflowDefinitionPopup()" type="button"
+                                            matTooltip="Select Workflow Definition">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <button *ngIf="workflowStepForm.get('workflowDefinitionDisplay').value"
+                                            mat-icon-button matSuffix color="warn"
+                                            (click)="clearWorkflowDefinition()" type="button"
+                                            matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                                        <mat-error
+                                            *ngIf="workflowStepForm.get('workflowDefinitionDisplay')?.hasError('required')">
+                                            Workflow Definition is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Step Order -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Step Order</mat-label>
+                                        <input matInput formControlName="stepOrder" type="number" min="1" required>
+                                        <mat-error *ngIf="workflowStepForm.get('stepOrder')?.hasError('required')">
+                                            Step Order is required
+                                        </mat-error>
+                                        <mat-error *ngIf="workflowStepForm.get('stepOrder')?.hasError('min')">
+                                            Step Order must be at least 1
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Step Name -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Step Name</mat-label>
+                                        <input matInput formControlName="stepName" maxlength="100" required>
+                                        <mat-error *ngIf="workflowStepForm.get('stepName')?.hasError('required')">
+                                            Step Name is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Role — popup style -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Role</mat-label>
+                                        <input type="text" matInput formControlName="roleDisplay" readonly>
+                                        <button mat-icon-button matSuffix color="primary" (click)="openRolePopup()"
+                                            type="button" matTooltip="Select Role">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <button *ngIf="workflowStepForm.get('roleDisplay').value" mat-icon-button
+                                            matSuffix color="warn" (click)="clearRole()" type="button"
+                                            matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                                        <mat-error *ngIf="workflowStepForm.get('roleDisplay')?.hasError('required')">
+                                            Role is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Final Approver — popup style -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Final Approver</mat-label>
+                                        <input type="text" matInput formControlName="finalApproverDisplay" readonly>
+                                        <button mat-icon-button matSuffix color="primary"
+                                            (click)="openFinalApproverPopup()" type="button"
+                                            matTooltip="Select Final Approver">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <button *ngIf="workflowStepForm.get('finalApproverDisplay').value"
+                                            mat-icon-button matSuffix color="warn" (click)="clearFinalApprover()"
+                                            type="button" matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                                        <mat-error
+                                            *ngIf="workflowStepForm.get('finalApproverDisplay')?.hasError('required')">
+                                            Final Approver is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Assignment Mode — popup style -->
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Assignment Mode</mat-label>
+                                        <input type="text" matInput formControlName="assignmentModeDisplay" readonly>
+                                        <button mat-icon-button matSuffix color="primary"
+                                            (click)="openAssignmentModePopup()" type="button"
+                                            matTooltip="Select Assignment Mode">
+                                            <mat-icon>search</mat-icon>
+                                        </button>
+                                        <button *ngIf="workflowStepForm.get('assignmentModeDisplay').value"
+                                            mat-icon-button matSuffix color="warn" (click)="clearAssignmentMode()"
+                                            type="button" matTooltip="Clear Selection">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                                        <mat-error
+                                            *ngIf="workflowStepForm.get('assignmentModeDisplay')?.hasError('required')">
+                                            Assignment Mode is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="saveWorkflowStep()">
+                                    <mat-icon>save</mat-icon> {{ isEditMode ? 'Update' : 'Save' }}
+                                </button>
+                                <button mat-raised-button type="button" class="button button--warn"
+                                    (click)="closeForm()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Step Name / Workflow / Step Order</mat-label>
+                                            <input matInput formControlName="searchQuery">
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value"
+                                                (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Role</mat-label>
+                                            <mat-select formControlName="roleFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option *ngFor="let role of roleList"
+                                                    [value]="role.userRoleId">
+                                                    {{ role.userRoleName }}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="workflowDefinition">
+                                    <th mat-header-cell *matHeaderCellDef>Workflow Definition</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.workflowDefinition?.name)">
+                                        {{ element.workflowDefinition?.name || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="stepOrder">
+                                    <th mat-header-cell *matHeaderCellDef>Step Order</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.stepOrder)">
+                                        {{ element.stepOrder }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="stepName">
+                                    <th mat-header-cell *matHeaderCellDef>Step Name</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.stepName)">
+                                        {{ element.stepName }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- roleName is resolved and returned by backend in search response -->
+                                <ng-container matColumnDef="role">
+                                    <th mat-header-cell *matHeaderCellDef>Role</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.roleName)">
+                                        {{ element.roleName || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="finalApprover">
+                                    <th mat-header-cell *matHeaderCellDef>Final Approver</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.isFinalApprover ? 'Yes' : 'No' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- assignmentMode: 1 = Role, 2 = User -->
+                                <ng-container matColumnDef="assignmentMode">
+                                    <th mat-header-cell *matHeaderCellDef>Assignment Mode</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.assignmentMode)">
+                                        {{ element.assignmentMode === 1 ? 'Role' : element.assignmentMode === 2 ?
+                                        'User' : '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="inline-action-buttons">
+                                            <button type="button" mat-icon-button color="primary"
+                                                (click)="editForm(element)">
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button type="button" mat-icon-button color="warn"
+                                                (click)="deleteWorkflowStep(element)">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No workflow steps found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+.footer {
+  margin-top: auto;
+  
+}
+
+.wrapper {
+  min-height: calc(93vh - 60px);
+}
+
+.closeButton {
+  box-shadow: none !important;
+}
+
+.modal-header,
+.modal-footer {
+  border: none !important;
+}
+
+.spinner-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.spinner-content p {
+  color: white;
+  font-size: 16px;
+}

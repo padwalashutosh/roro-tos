@@ -1,0 +1,28 @@
+.card {
+    @include card-style;
+
+    &__header,
+    &__main-header {
+        color: $gray;
+        padding: $spacing-unit;
+        letter-spacing: $letter-spacing;
+
+        &--danger {
+            background-color: $danger-color;
+        }
+    }
+
+    &__title {
+        font-size: 1.40em !important;
+        font-weight: 500 !important;
+        margin: 0 !important;
+        color: #3d3d3dd0 !important;
+        letter-spacing: 0.05em !important;
+        margin-top: 15px;
+    }
+
+    &__body {
+        padding: 23.2px;
+        margin-top: 10px;
+    }
+}

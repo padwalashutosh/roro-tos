@@ -1,0 +1,220 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <!-- Header -->
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Washing Operations</h4>
+
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="card">
+                    <div class="card__body">
+                        <form [formGroup]="washForm">
+
+                            <div class="row">
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>VIN</mat-label>
+                                        <input matInput formControlName="vin" readonly required>
+                                        <span matSuffix class="suffix-buttons">
+                                            <button mat-icon-button color="primary" (click)="openVinPopup()"
+                                                type="button" matTooltip="Select VIN">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <button *ngIf="washForm.get('vin')?.value" mat-icon-button color="warn"
+                                                (click)="clearVinNo()" type="button" matTooltip="Clear">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                                        <mat-error *ngIf="washForm.get('vin')?.hasError('required')">
+                                            VIN is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Wash Bay</mat-label>
+                                        <mat-select formControlName="washBayId">
+                                            <mat-option *ngFor="let bay of washBays" [value]="bay.id">
+                                                {{bay.name}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error *ngIf="washForm.get('washBayId')?.hasError('required')">
+                                            Wash Bay required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Wash Start Time</mat-label>
+                                        <input matInput formControlName="startTime" readonly>
+                                        <mat-icon matSuffix class="time-icon"
+                                            (click)="openTimePicker('start')">schedule</mat-icon>
+                                        <mat-error *ngIf="washForm.get('startTime')?.hasError('required')">
+                                            Start Time is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Wash End Time</mat-label>
+                                        <input matInput formControlName="endTime" readonly>
+                                        <mat-icon matSuffix class="time-icon"
+                                            (click)="openTimePicker('end')">schedule</mat-icon>
+                                        <mat-error *ngIf="washForm.get('endTime')?.hasError('required')">
+                                            End Time is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+
+                                <!-- <div class="col-sm-4">
+                                    <mat-form-field>
+                                        <mat-label>Duration</mat-label>
+                                        <input matInput [value]="timerDisplay" readonly>
+                                    </mat-form-field>
+                                </div> -->
+
+                                <div class="col-sm-4">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Status</mat-label>
+                                        <mat-select formControlName="status">
+                                            <mat-option [value]="1">DRAFT</mat-option>
+                                            <mat-option [value]="2">IN PROGRESS</mat-option>
+                                            <mat-option [value]="3">COMPLETED</mat-option>
+                                            <mat-option [value]="4">CANCELLED</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                            </div>
+                            <div class="form-actions">
+
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="saveWash()">
+                                    <mat-icon>save</mat-icon>{{isEditMode ? 'Update' : 'Save'}}
+                                </button>
+                                <button mat-raised-button type="button" class="button button--warn"
+                                    (click)="resetForm()">
+                                    Cancel
+                                </button>
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="card">
+                    <div class="card__body">
+
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-3 mb-md-0">
+                                        <mat-form-field class="form-field search-input" appearance="outline">
+                                            <mat-label>Search by VIN, Wash By</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+
+                                            <span matSuffix class="suffix-buttons">
+                                                <button mat-icon-button color="warn"
+                                                    *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()"
+                                                    matTooltip="Clear Search">
+                                                    <mat-icon>close</mat-icon>
+                                                </button>
+                                            </span>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="status">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option [value]="1">DRAFT</mat-option>
+                                                <mat-option [value]="2">IN PROGRESS</mat-option>
+                                                <mat-option [value]="3">COMPLETED</mat-option>
+                                                <mat-option [value]="4">CANCELLED</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- TABLE -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="filteredData">
+
+                                <ng-container matColumnDef="vin">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let e">{{e.vin}}</td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="washBay">
+                                    <th mat-header-cell *matHeaderCellDef>Wash Bay</th>
+                                    <td mat-cell *matCellDef="let e">{{e.washBay}}</td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="start">
+                                    <th mat-header-cell *matHeaderCellDef>Start</th>
+                                    <td mat-cell *matCellDef="let e">{{e.start}}</td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="end">
+                                    <th mat-header-cell *matHeaderCellDef>End</th>
+                                    <td mat-cell *matCellDef="let e">{{e.end}}</td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                                    <td mat-cell *matCellDef="let e">
+                                        {{ getStatusName(e.status) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="inline-action-buttons">
+                                            <button type="button" mat-icon-button color="primary"
+                                                (click)="editForm(element)">
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button type="button" mat-icon-button color="warn"
+                                                (click)="deleteMaterial(element)">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                            </table>
+                            <div *ngIf="!filteredData || filteredData.length === 0" class="text-center p-4">
+                                <p>No Washing Operations found</p>
+                            </div>
+                        </div>
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

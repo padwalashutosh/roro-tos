@@ -1,0 +1,44 @@
+/* 1. Import other styles */
+@import 'app/palette/custom-color';
+@import 'styles/material-font/material-font-override';
+@import 'styles/common/globals';
+@import 'styles/common/tables';
+@import 'styles/common/cards';
+@import 'styles/common/circular-buttons';
+@import 'styles/common/forms';
+@import 'styles/common/buttons';
+@import 'styles/common/main-content';
+@import 'styles/common/notification-badge';
+@import 'styles/common/responsive';
+@import 'styles/common/right-pannel';
+@import 'styles/common/angular-material-form';
+@import 'styles/common-structured/structured-variables';
+@import 'styles/common-structured/structured-navbar';
+@import 'styles/common-structured/structured-sidebar';
+@import 'styles/common-structured/structured-full-navbar';
+@import 'styles/common-structured/structured-footer';
+@import 'styles/common-structured/structured-home';
+@import 'styles/common-structured/structured-material-DateTime-Picker';
+@import 'styles/common-structured/structured-breadcrumb';
+@import 'styles/common-structured/structured-sweetalert2';
+@import 'styles/main-login/login';
+@import 'styles/masters/state-city';
+@import 'styles/masters/country';
+
+
+// 2. Base styles
+html,
+body {
+  background: #f6f6f699 !important;
+}
+
+
+body {
+  font-size: 14px !important;
+  font-family: 'Open Sans', sans-serif !important;
+  color: #313131 !important;
+}
+
+body .p-datepicker table td {
+  padding: 0 !important;
+}

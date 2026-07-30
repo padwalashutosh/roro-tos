@@ -1,0 +1,40 @@
+<div class="container-app">
+
+  <div
+    #rendererContainer
+    class="viewer">
+
+    <!-- TOOLTIP -->
+
+    <div
+      class="hover-tooltip"
+      [style.top.px]="tooltipPos.y"
+      [style.left.px]="tooltipPos.x"
+      [style.display]="showTooltip ? 'block' : 'none'">
+
+      <div *ngIf="tooltipData?.type === 'slot'">
+
+        <b>{{ tooltipData.slotCode }}</b>
+
+        <div>
+          Status :
+          {{ tooltipData.occupied ? 'Occupied' : 'Available' }}
+        </div>
+
+        <div>
+          Zone :
+          {{ tooltipData.zoneName }}
+        </div>
+
+        <div>
+          Yard :
+          {{ tooltipData.yardName }}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

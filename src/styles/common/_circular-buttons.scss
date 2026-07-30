@@ -1,0 +1,213 @@
+/* Color Variables */
+$color-success: #28a745; // Green
+$color-info: #17a2b8; // Blue
+$color-warn: #fd7e14; // Orange
+$color-danger: #dc3545; // Red
+$color-blue: #2855a7; // blue
+$color-add: #093e46; // add
+$border-color: #ced4da; // Gray border
+
+/* Color Legend Box - Professional Compact */
+.color-legend-box {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    // background: #f8f9fa;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    // border: 1px solid #e9ecef;
+    margin-right: 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1;
+    justify-content: end;
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.31rem;
+        white-space: nowrap;
+        color: #495057;
+    }
+
+    .color-dot {
+        width: 8.2px;
+        height: 8.2px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+
+        &.success-dot {
+            background-color: $color-success;
+        }
+
+        &.info-dot {
+            background-color: $color-info;
+        }
+
+        &.warn-dot {
+            background-color: $color-warn;
+        }
+
+        &.blue-dot {
+            background-color: $color-blue;
+        }
+
+        &.add-dot {
+            background-color: $color-add;
+        }
+    }
+}
+
+/* Circular Icon Buttons */
+.circular-icon-button {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    border-radius: 50%;
+    border: 1px solid $border-color;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    margin: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .mat-icon {
+        font-size: 17px;
+        width: 17px;
+        height: 17px;
+        line-height: 17px;
+    }
+
+    &:not(:disabled):hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    &:not(:disabled):active {
+        transform: translateY(0);
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Color Variants */
+    &--success {
+        border-color: $color-success;
+
+        .mat-icon {
+            color: $color-success;
+        }
+
+        &:not(:disabled):hover {
+            background-color: rgba($color-success, 0.1);
+        }
+    }
+
+    &--info {
+        border-color: $color-info;
+
+        .mat-icon {
+            color: $color-info;
+        }
+
+        &:not(:disabled):hover {
+            background-color: rgba($color-info, 0.1);
+        }
+    }
+
+    &--warn {
+        border-color: $color-warn;
+
+        .mat-icon {
+            color: $color-warn;
+        }
+
+        &:not(:disabled):hover {
+            background-color: rgba($color-warn, 0.1);
+        }
+    }
+
+    &--danger {
+        border-color: $color-danger;
+
+        .mat-icon {
+            color: $color-danger;
+        }
+
+        &:not(:disabled):hover {
+            background-color: rgba($color-danger, 0.1);
+        }
+    }
+
+    /* New Blue Variant */
+    &--blue {
+        border-color: $color-blue;
+
+        .mat-icon {
+            color: $color-blue;
+        }
+
+        &:not(:disabled):hover {
+            background-color: rgba($color-blue, 0.1);
+        }
+    }
+
+    /* Add Variant (for add/create actions) */
+    &--add {
+        border-color: $color-add;
+
+        .mat-icon {
+            color: $color-add;
+        }
+
+        &:not(:disabled):hover {
+            background-color: rgba($color-add, 0.1);
+        }
+    }
+
+    /* Disabled State */
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        border-color: #ddd;
+        background-color: #f8f9fa;
+
+        .mat-icon {
+            color: #6c757d;
+        }
+
+        &:hover {
+            transform: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    }
+}
+
+/* Navigation Buttons Container */
+.nav-buttons-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+    align-items: center;
+
+    >* {
+        flex-shrink: 0;
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .color-legend-box {
+        display: none;
+        /* Hide legend on small screens */
+    }
+
+    .nav-buttons-container {
+        gap: 0.25rem;
+        margin-left: 0.25rem;
+    }
+}

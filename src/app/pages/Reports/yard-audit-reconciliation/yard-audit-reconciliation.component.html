@@ -1,0 +1,171 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Yard Audit & Reconciliation Report</h4>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="row align-items-center">
+
+                                <!-- Audit Date -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field w-100">
+                                        <mat-label>Audit Date</mat-label>
+                                        <input matInput [matDatepicker]="auditPicker"
+                                            formControlName="auditDate" readonly>
+                                        <mat-datepicker-toggle matSuffix [for]="auditPicker"></mat-datepicker-toggle>
+                                        <mat-datepicker #auditPicker></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Zone -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field w-100">
+                                        <mat-label>Zone</mat-label>
+                                        <mat-select formControlName="zone">
+                                            <mat-option value="">All</mat-option>
+                                            <mat-option value="Zone A">Zone A</mat-option>
+                                            <mat-option value="Zone B">Zone B</mat-option>
+                                            <mat-option value="Zone C">Zone C</mat-option>
+                                            <mat-option value="Zone D">Zone D</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Search / Reset / Export buttons -->
+                                <div class="col-sm-6 d-flex align-items-center gap-2" style="padding-bottom: 20px;">
+                                    <button mat-raised-button type="button" class="button button--primary"
+                                        (click)="applyFilter()">
+                                        <mat-icon>search</mat-icon> Search
+                                    </button>
+                                    <button mat-raised-button type="button" class="button button--warn"
+                                        (click)="clearSearch()">
+                                        <mat-icon>refresh</mat-icon> Reset
+                                    </button>
+                                    <!-- <button mat-raised-button type="button" class="button button--success ms-auto"
+                                        (click)="exportReport()">
+                                        <mat-icon>download</mat-icon> Export
+                                    </button> -->
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <!-- Table Section -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="auditId">
+                                    <th mat-header-cell *matHeaderCellDef>Audit ID</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.auditId)">
+                                        <span class="audit-id-code">{{ element.auditId }}</span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="zone">
+                                    <th mat-header-cell *matHeaderCellDef>Zone</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.zone)">
+                                        {{ element.zone }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="vin">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.vin)">
+                                        <span class="vin-code">{{ element.vin }}</span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="expectedLocation">
+                                    <th mat-header-cell *matHeaderCellDef>Expected Location</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.expectedLocation)">
+                                        {{ element.expectedLocation }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actualLocation">
+                                    <th mat-header-cell *matHeaderCellDef>Actual Location</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.actualLocation)">
+                                        {{ element.actualLocation || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="rfidScanStatus">
+                                    <th mat-header-cell *matHeaderCellDef>RFID Scan Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="rfid-badge" [ngClass]="getRfidClass(element.rfidScanStatus)">
+                                            <mat-icon class="rfid-icon">{{ getRfidIcon(element.rfidScanStatus) }}</mat-icon>
+                                            {{ element.rfidScanStatus }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="mismatchFlag">
+                                    <th mat-header-cell *matHeaderCellDef>Mismatch Flag</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="mismatch-flag" [ngClass]="getMismatchClass(element.mismatchFlag)">
+                                            {{ element.mismatchFlag }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="remarks">
+                                    <th mat-header-cell *matHeaderCellDef>Remarks</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        style="max-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+                                        [matTooltip]="element.remarks">
+                                        {{ element.remarks || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="auditConductedBy">
+                                    <th mat-header-cell *matHeaderCellDef>Audit Conducted By</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.auditConductedBy)">
+                                        {{ element.auditConductedBy }}
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center p-4">
+                                <p>No data found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator
+                            [length]="totalRows"
+                            [pageIndex]="currentPage"
+                            [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions"
+                            (page)="pageChanged($event)"
+                            aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

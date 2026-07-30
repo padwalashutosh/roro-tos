@@ -1,0 +1,158 @@
+/* Global Styles for Angular Material Components */
+.mat-mdc-form-field .mdc-text-field:not(.mdc-text-field--disabled) .mdc-floating-label,
+.mat-mdc-checkbox label {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+
+::placeholder {
+    font-size: 12px !important;
+}
+
+/* Angular Material specific placeholder styling */
+.mat-mdc-form-field-error {
+    color: $danger-color !important;
+    font-size: 11.5px !important;
+}
+
+.mat-mdc-option.mdc-list-item {
+    font-size: 13.5px !important;
+}
+
+div#mat-select-value-1,
+.mat-mdc-select {
+    font-size: 13.5px !important;
+}
+
+.mat-mdc-form-field-infix {
+    font-size: 14px;
+}
+
+/* Styles for disabled inputs */
+.mdc-text-field--outlined.mdc-text-field--disabled {
+    background-color: rgba(233, 231, 231, 0.38) !important;
+
+    .mat-mdc-floating-label {
+        color: rgb(109, 109, 109) !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+    }
+
+    .mdc-text-field__input {
+        color: rgba(0, 0, 0, 0.63) !important;
+    }
+
+    .mat-mdc-select {
+        color: rgba(0, 0, 0, 0.63) !important;
+    }
+}
+
+/* COMPLETE READONLY STYLING FOR ANGULAR MATERIAL INPUTS */
+.mat-mdc-form-field {
+
+    /* Readonly input field container */
+    &.readonly-field {
+        pointer-events: none;
+
+        /* Label styling */
+        // .mat-mdc-floating-label {
+        //     color: rgba(0, 0, 0, 0.6) !important;
+        // }
+
+        /* Input element styling */
+        // .mdc-text-field__input[readonly] {
+        //     color: rgba(0, 0, 0, 0.87) !important;
+        //     -webkit-text-fill-color: rgba(0, 0, 0, 0.87) !important;
+        //     caret-color: transparent !important;
+        //     cursor: default;
+        // }
+
+        /* Outline styling */
+        // .mdc-notched-outline {
+
+        //     &__leading,
+        //     &__notch,
+        //     &__trailing {
+        //         border-color: rgba(0, 0, 0, 0.12) !important;
+        //     }
+        // }
+
+        /* Background and hover states */
+        // .mdc-text-field--outlined {
+        //     background-color: rgba(0, 0, 0, 0.04) !important;
+
+        //     &:hover {
+        //         .mdc-notched-outline {
+
+        //             &__leading,
+        //             &__notch,
+        //             &__trailing {
+        //                 border-color: rgba(0, 0, 0, 0.12) !important;
+        //             }
+        //         }
+        //     }
+        // }
+
+        /* Suffix/prefix icons */
+        .mat-mdc-form-field-icon-suffix,
+        .mat-mdc-form-field-icon-prefix {
+            opacity: 0.6;
+        }
+    }
+
+    /* Specific styles for form-fields with readonly inputs */
+    // &:has(.mdc-text-field__input[readonly]) {
+    //     @extend .readonly-field;
+    // }
+}
+
+/* UTILITY CLASS FOR MANUAL APPLICATION */
+// .mat-readonly {
+//     @extend .readonly-field;
+// }
+
+/* FALLBACK FOR BROWSERS WITHOUT :has() SUPPORT */
+// .mat-mdc-form-field.readonly-fallback {
+//     @extend .readonly-field;
+// }
+
+.mat-datepicker-toggle button.mat-mdc-icon-button {
+    color: #24abb5 !important;
+}
+
+.dialog-with-close-button {
+    .mat-mdc-dialog-container {
+        position: relative;
+    }
+
+    /* Real button create karo (pseudo ke bajay) */
+    .mat-mdc-dialog-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        z-index: 9999;
+        cursor: pointer;
+    }
+
+    /* Visible × symbol */
+    .mat-mdc-dialog-container::after {
+        content: '×';
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 32px;
+        font-weight: bold;
+        color: #555;
+        pointer-events: none;
+        /* symbol pe click na le */
+        z-index: 10000;
+    }
+
+    /* Title space */
+    .mat-mdc-dialog-title {
+        padding-right: 70px !important;
+    }
+}

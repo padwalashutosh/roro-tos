@@ -1,0 +1,611 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">PDI Inspection</h4>
+
+                        <!-- Status Indicator -->
+                        <div class="form-status" *ngIf="isEditMode">
+                            <span class="transaction-status-badge" [class]="getStatusClass(currentTransactionStatus)">
+                                {{ getStatusText(currentTransactionStatus) }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Panel -->
+                <div class="card">
+                    <div class="card__body">
+                        <form [formGroup]="pdiForm" class="form" autocomplete="off">
+                            <div class="row">
+
+                                <!-- VIN - Editable, exactly like reference screen -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>VIN</mat-label>
+                                        <input matInput formControlName="vin" readonly required>
+                                        <span matSuffix class="suffix-buttons">
+                                            <button mat-icon-button color="primary" (click)="openVinPopup()"
+                                                type="button" matTooltip="Select VIN">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <button *ngIf="pdiForm.get('vin')?.value" mat-icon-button
+                                                color="warn" (click)="clearVinNo()" type="button" matTooltip="Clear">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('vin')?.hasError('required')">
+                                            VIN is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Make - Auto-populated from VIN (readonly) -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Make </mat-label>
+                                        <input type="text" matInput formControlName="make" readonly>
+                                        <mat-error *ngIf="pdiForm.get('make')?.hasError('required')">
+                                            Make is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Model - Auto-populated from VIN (readonly) -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Model </mat-label>
+                                        <input type="text" matInput formControlName="model" readonly>
+                                        <mat-error *ngIf="pdiForm.get('model')?.hasError('required')">
+                                            Model is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Variant - Auto-populated from VIN (readonly) -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Variant</mat-label>
+                                        <input type="text" matInput formControlName="variant" readonly>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Fuel Type - Auto-populated from VIN (readonly) -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Fuel Type </mat-label>
+                                        <input type="text" matInput formControlName="fuelType" readonly>
+                                        <mat-error *ngIf="pdiForm.get('fuelType')?.hasError('required')">
+                                            Fuel Type is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Transmission - Auto-populated from VIN (readonly) -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Transmission</mat-label>
+                                        <input type="text" matInput formControlName="transmission" readonly>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Year of Manufacture - Auto-populated from VIN (readonly) -->
+                                <!-- <div class="col-sm-3">
+                        <mat-form-field class="form-field readonly-field">
+                            <mat-label>Year of Manufacture </mat-label>
+                            <input type="text" matInput formControlName="yearOfManufacture" readonly>
+                            <mat-error *ngIf="pdiForm.get('yearOfManufacture')?.hasError('required')">
+                            Year of Manufacture is required
+                            </mat-error>
+                        </mat-form-field>
+                        </div> -->
+
+                                <!-- Color - Auto-populated from VIN (readonly) -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Color</mat-label>
+                                        <input type="text" matInput formControlName="color" readonly>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Inspection Date -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Inspection Date </mat-label>
+                                        <input matInput [matDatepicker]="inspectionDatePicker"
+                                            formControlName="inspectionDate" placeholder="Select inspection date"
+                                            readonly>
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode && pdiForm.get('inspectionDate')?.value"
+                                                mat-icon-button matSuffix color="warn"
+                                                (click)="pdiForm.get('inspectionDate').setValue(null)" type="button"
+                                                matTooltip="Clear Date">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                            <mat-datepicker-toggle matSuffix
+                                                [for]="inspectionDatePicker"></mat-datepicker-toggle>
+                                            <mat-datepicker #inspectionDatePicker></mat-datepicker>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to select date
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('inspectionDate')?.hasError('required')">
+                                            Inspection Date is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Inspector Name -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Inspector Name </mat-label>
+                                        <input matInput formControlName="inspectorName" appTrim maxlength="100">
+                                        <mat-error *ngIf="pdiForm.get('inspectorName')?.hasError('required')">
+                                            Inspector Name is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Odometer Reading -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Odometer Reading (km) </mat-label>
+                                        <input matInput type="number" formControlName="odometerReading" min="0">
+                                        <mat-error *ngIf="pdiForm.get('odometerReading')?.hasError('required')">
+                                            Odometer reading is required
+                                        </mat-error>
+                                        <mat-error *ngIf="pdiForm.get('odometerReading')?.hasError('min')">
+                                            Value must be greater than or equal to 0
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Key Count -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Number of Keys </mat-label>
+                                        <input matInput type="number" formControlName="keyCount" min="1" max="10">
+                                        <mat-error *ngIf="pdiForm.get('keyCount')?.hasError('required')">
+                                            Key count is required
+                                        </mat-error>
+                                        <mat-error *ngIf="pdiForm.get('keyCount')?.hasError('min')">
+                                            Minimum 1 key required
+                                        </mat-error>
+                                        <mat-error *ngIf="pdiForm.get('keyCount')?.hasError('max')">
+                                            Maximum 10 keys allowed
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Documents Present -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Documents Present </mat-label>
+                                        <input type="text" matInput formControlName="documentsPresent" readonly>
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                                                (click)="openDocumentsPresentPopup()" type="button"
+                                                matTooltip="Select Option">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <!-- Clear Button -->
+                                            <button *ngIf="!isViewMode && pdiForm.get('documentsPresent')?.value"
+                                                mat-icon-button matSuffix color="warn" (click)="clearDocumentsPresent()"
+                                                type="button" matTooltip="Clear Selection">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('documentsPresent')?.hasError('required')">
+                                            This field is required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <!-- Inspection Checklist Section -->
+                            <div class="panel-title">Inspection Checklist </div>
+                            <div class="row">
+                                <!-- Exterior Condition -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Exterior Condition </mat-label>
+                                        <input type="text" matInput formControlName="exteriorCondition"
+                                            [value]="getDisplayValue(pdiForm.get('exteriorCondition')?.value)" readonly
+                                            [matTooltip]="pdiForm.get('exteriorCondition')?.value?.join(', ')">
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                                                (click)="openExteriorConditionPopup()" type="button"
+                                                matTooltip="Select Condition">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <!-- Clear Button -->
+                                            <button
+                                                *ngIf="!isViewMode && pdiForm.get('exteriorCondition')?.value?.length > 0"
+                                                mat-icon-button matSuffix color="warn"
+                                                (click)="clearExteriorCondition()" type="button"
+                                                matTooltip="Clear Selection">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('exteriorCondition')?.hasError('required')">
+                                            Condition required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Glass Condition -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Glass Condition </mat-label>
+                                        <input type="text" matInput formControlName="glassCondition"
+                                            [value]="getDisplayValue(pdiForm.get('glassCondition')?.value)" readonly
+                                            [matTooltip]="pdiForm.get('glassCondition')?.value?.join(', ')">
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                                                (click)="openGlassConditionPopup()" type="button"
+                                                matTooltip="Select Condition">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <!-- Clear Button -->
+                                            <button
+                                                *ngIf="!isViewMode && pdiForm.get('glassCondition')?.value?.length > 0"
+                                                mat-icon-button matSuffix color="warn" (click)="clearGlassCondition()"
+                                                type="button" matTooltip="Clear Selection">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('glassCondition')?.hasError('required')">
+                                            Condition required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Tire Condition -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Tire Condition </mat-label>
+                                        <input type="text" matInput formControlName="tireCondition"
+                                            [value]="getDisplayValue(pdiForm.get('tireCondition')?.value)" readonly
+                                            [matTooltip]="pdiForm.get('tireCondition')?.value?.join(', ')">
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                                                (click)="openTireConditionPopup()" type="button"
+                                                matTooltip="Select Condition">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <!-- Clear Button -->
+                                            <button
+                                                *ngIf="!isViewMode && pdiForm.get('tireCondition')?.value?.length > 0"
+                                                mat-icon-button matSuffix color="warn" (click)="clearTireCondition()"
+                                                type="button" matTooltip="Clear Selection">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('tireCondition')?.hasError('required')">
+                                            Condition required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Battery Condition -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Battery Condition </mat-label>
+                                        <input type="text" matInput formControlName="batteryCondition"
+                                            [value]="getDisplayValue(pdiForm.get('batteryCondition')?.value)" readonly
+                                            [matTooltip]="pdiForm.get('batteryCondition')?.value?.join(', ')">
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                                                (click)="openBatteryConditionPopup()" type="button"
+                                                matTooltip="Select Condition">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <!-- Clear Button -->
+                                            <button
+                                                *ngIf="!isViewMode && pdiForm.get('batteryCondition')?.value?.length > 0"
+                                                mat-icon-button matSuffix color="warn" (click)="clearBatteryCondition()"
+                                                type="button" matTooltip="Clear Selection">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('batteryCondition')?.hasError('required')">
+                                            Condition required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Fuel Level -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Fuel Level </mat-label>
+                                        <input type="text" matInput formControlName="fuelLevel"
+                                            [value]="getDisplayValue(pdiForm.get('fuelLevel')?.value)" readonly
+                                            [matTooltip]="pdiForm.get('fuelLevel')?.value?.join(', ')">
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                                                (click)="openFuelLevelPopup()" type="button" matTooltip="Select Level">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <!-- Clear Button -->
+                                            <button *ngIf="!isViewMode && pdiForm.get('fuelLevel')?.value?.length > 0"
+                                                mat-icon-button matSuffix color="warn" (click)="clearFuelLevel()"
+                                                type="button" matTooltip="Clear Selection">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('fuelLevel')?.hasError('required')">
+                                            Level required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Interior Condition -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field readonly-field">
+                                        <mat-label>Interior Condition </mat-label>
+                                        <input type="text" matInput formControlName="interiorCondition"
+                                            [value]="getDisplayValue(pdiForm.get('interiorCondition')?.value)" readonly
+                                            [matTooltip]="pdiForm.get('interiorCondition')?.value?.join(', ')">
+                                        <span matSuffix class="suffix-buttons">
+                                            <button *ngIf="!isViewMode" mat-icon-button matSuffix color="primary"
+                                                (click)="openInteriorConditionPopup()" type="button"
+                                                matTooltip="Select Condition">
+                                                <mat-icon>search</mat-icon>
+                                            </button>
+                                            <!-- Clear Button -->
+                                            <button
+                                                *ngIf="!isViewMode && pdiForm.get('interiorCondition')?.value?.length > 0"
+                                                mat-icon-button matSuffix color="warn"
+                                                (click)="clearInteriorCondition()" type="button"
+                                                matTooltip="Clear Selection">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </span>
+                                        <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                                            Tap icon to choose
+                                        </mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('interiorCondition')?.hasError('required')">
+                                            Condition required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <!-- Damage Section -->
+                            <div class="panel-title">Damage Assessment</div>
+                            <div class="row">
+                                <!-- Is Damaged -->
+                                <div class="col-sm-3">
+                                    <mat-form-field class="form-field">
+                                        <mat-label>Is Damaged? </mat-label>
+                                        <mat-select formControlName="isDamaged">
+                                            <mat-option *ngFor="let option of yesNoOptions" [value]="option.name">
+                                                {{ option.name }}
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <!-- Photo Upload Section (Conditional) -->
+                            <div class="row" *ngIf="pdiForm.get('isDamaged')?.value === 'Yes'">
+                                <div class="col-12">
+                                    <div class="panel-title">Damage Photos </div>
+
+                                    <!-- Photo Upload Input -->
+                                    <div class="photo-upload-container" *ngIf="!isViewMode">
+                                        <input type="file" #fileInput style="display: none;"
+                                            (change)="onFileSelected($event)" multiple accept="image/*">
+                                        <button type="button" mat-raised-button color="primary"
+                                            (click)="fileInput.click()">
+                                            <mat-icon>add_photo_alternate</mat-icon> Upload Photos
+                                        </button>
+                                    </div>
+
+                                    <!-- Photo Previews -->
+                                    <div class="photo-previews" *ngIf="photoPreviews.length > 0">
+                                        <div class="photo-preview-item"
+                                            *ngFor="let preview of photoPreviews; let i = index">
+                                            <img [src]="preview" alt="Damage photo">
+                                            <button *ngIf="!isViewMode" type="button" class="photo-remove-btn"
+                                                (click)="removePhoto(i)">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Error -->
+                                    <mat-error
+                                        *ngIf="pdiForm.errors?.['damagePhotosRequired'] && pdiForm.get('isDamaged')?.value === 'Yes'">
+                                        At least one photo is required when damage is flagged
+                                    </mat-error>
+                                </div>
+                            </div>
+
+                            <!-- Damage Remarks (Conditional) -->
+                            <div class="row" *ngIf="pdiForm.get('isDamaged')?.value === 'Yes'">
+                                <div class="col-12">
+                                    <mat-form-field class="form-field" style="width: 100%;">
+                                        <mat-label>Damage Remarks </mat-label>
+                                        <textarea matInput formControlName="damageRemarks" rows="3"
+                                            maxlength="500"></textarea>
+                                        <mat-hint align="end">{{ pdiForm.get('damageRemarks')?.value?.length || 0
+                                            }}/500</mat-hint>
+                                        <mat-error *ngIf="pdiForm.get('damageRemarks')?.hasError('required')">
+                                            Damage remarks are required
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button mat-raised-button type="button" class="button button--primary"
+                                    (click)="savePdiInspection()">
+                                    <mat-icon>save</mat-icon>{{ isEditMode ? 'Update' : 'Save' }}
+                                </button>
+                                <button mat-raised-button type="button" class="button button--warn"
+                                    (click)="closeForm()">
+                                    Cancel
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Search & Table Panel -->
+                <div class="card">
+                    <div class="card__body">
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-8 mb-3 mb-md-0">
+                                        <mat-form-field class="form-field search-input" appearance="outline">
+                                            <mat-label>Search by VIN, Make, Model, Inspector Name</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+                                            <span matSuffix class="suffix-buttons">
+                                                <button mat-icon-button color="warn"
+                                                    *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()"
+                                                    matTooltip="Clear Search">
+                                                    <mat-icon>close</mat-icon>
+                                                </button>
+                                            </span>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option value="Pending">Pending</mat-option>
+                                                <mat-option value="Inspected">Inspected</mat-option>
+                                                <mat-option value="On Hold">On Hold</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="vin">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.vin)">
+                                        <span style="font-family: monospace; font-size: 0.85rem; font-weight: 600;">
+                                            {{ element.vin }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="make">
+                                    <th mat-header-cell *matHeaderCellDef>Make</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.make)">{{
+                                        element.make }}</td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="model">
+                                    <th mat-header-cell *matHeaderCellDef>Model</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.model)">{{
+                                        element.model }}</td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="inspectionDate">
+                                    <th mat-header-cell *matHeaderCellDef>Inspection Date</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.inspectionDate)">
+                                        {{ element.inspectionDate | date:'dd/MM/yyyy' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="inspectorName">
+                                    <th mat-header-cell *matHeaderCellDef>Inspector</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.inspectorName)">
+                                        {{ element.inspectorName }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="isDamaged">
+                                    <th mat-header-cell *matHeaderCellDef>Damaged</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.isDamaged)">
+                                        <span [class.text-danger]="element.isDamaged === 'Yes'">
+                                            {{ element.isDamaged }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="table-transaction-status-badge table-badge"
+                                            [class]="getStatusClass(element.status)" style="white-space: nowrap;">
+                                            {{ element.status }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="inline-action-buttons">
+                                            <button mat-icon-button type="button" color="primary"
+                                                (click)="editForm(element)" matTooltip="Edit">
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-icon-button type="button" color="warn"
+                                                (click)="deleteForm(element)" matTooltip="Delete">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center">
+                                <p class="text-muted">No inspection records found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" showFirstLastButtons>
+                        </mat-paginator>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

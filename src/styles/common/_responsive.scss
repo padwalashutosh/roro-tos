@@ -1,0 +1,33 @@
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: $spacing-unit;
+    }
+
+    .card__title {
+        font-size: 1.5em;
+    }
+
+    .form-field {
+        margin-bottom: $spacing-unit * 0.75;
+    }
+
+    .button {
+        padding: $spacing-unit * 0.5 $spacing-unit;
+        font-size: 12px;
+    }
+
+    .mat-mdc-table {
+        font-size: 12px;
+
+        .mat-mdc-header-cell,
+        .mat-mdc-cell {
+            padding: $spacing-unit * 0.5;
+        }
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

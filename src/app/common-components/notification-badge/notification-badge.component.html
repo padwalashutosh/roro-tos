@@ -1,0 +1,20 @@
+<!-- notification-badge.component.html -->
+<div class="notification-badge" (click)="toggleDropdown()">
+    <mat-icon [matBadge]="totalPending" matBadgeColor="warn">notifications</mat-icon>
+
+    <div class="dropdown-content" *ngIf="showDropdown">
+        <div class="dropdown-header">
+            <h5>Pending Vessels</h5>
+            <span class="close-btn" (click)="closeDropdown()">&times;</span>
+        </div>
+
+        <div class="dropdown-item" *ngFor="let item of pendingItems" (click)="handleItemClick(item, $event)">
+            <span class="vessel-info">
+                {{item.vesselDto.imoNumber}} - {{item.vesselPrefix}} {{item.vesselDto.vesselName}}
+            </span>
+            <span class="status-badge" [class]="getStatusClass(item.vesselDto.transactionStatus)">
+                {{ getStatusText(item.vesselDto.transactionStatus) }}
+            </span>
+        </div>
+    </div>
+</div>

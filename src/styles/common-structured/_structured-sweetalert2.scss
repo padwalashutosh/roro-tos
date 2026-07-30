@@ -1,0 +1,207 @@
+/* Professional SweetAlert2 Theme with Fixed Icons */
+.swal2-popup {
+  padding: 1.5rem !important;
+  background: #ffffff !important;
+}
+
+.swal2-title {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #2d3748 !important;
+  margin-bottom: 0.75rem !important;
+  line-height: 1.4 !important;
+}
+
+.swal2-html-container {
+  font-size: 1rem !important;
+  color: #4a5568 !important;
+  line-height: 1.5 !important;
+  margin: 1rem 0 !important;
+}
+
+/* Fixed Icon Styles */
+.swal2-icon {
+  width: 5em !important;
+  height: 5em !important;
+  margin: 1em auto 1.25em !important;
+  border-width: 0.25em !important;
+  position: relative !important;
+  
+  /* Icon content (i, !, √ etc.) */
+  .swal2-icon-content {
+    font-size: 2em !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* Specific Icon Types */
+.swal2-success {
+  border-color: $primary-color !important;
+  color: $primary-color !important;
+  
+  [class^='swal2-success-line'] {
+    background-color: $primary-color !important;
+    height: 0.25em !important;
+  }
+  
+  .swal2-success-ring {
+    border: 0.25em solid rgba($primary-color, 0.2) !important;
+  }
+}
+
+.swal2-error {
+  border-color: #f56565 !important;
+  color: #f56565 !important;
+  
+  [class^='swal2-x-mark-line'] {
+    background-color: #f56565 !important;
+    height: 0.25em !important;
+  }
+}
+
+.swal2-warning {
+  border-color: #ed8936 !important;
+  color: #ed8936 !important;
+}
+
+.swal2-info {
+  border-color: #4299e1 !important;
+  color: #4299e1 !important;
+}
+
+.swal2-question {
+  border-color: #9f7aea !important;
+  color: #9f7aea !important;
+}
+
+/* Primary Action Button */
+.swal2-confirm {
+  background-color: $primary-color !important;
+  color: white !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  padding: 0.625rem 1.5rem !important;
+  border-radius: 6px !important;
+  border: none !important;
+  box-shadow: 0 2px 5px rgba($primary-color, 0.2) !important;
+  transition: all 0.2s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  
+  &:hover {
+    background-color: $primary-dark !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba($primary-color, 0.25) !important;
+  }
+  
+  &:active {
+    transform: translateY(0) !important;
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.3) !important;
+  }
+}
+
+/* Secondary Action Button */
+.swal2-deny, .swal2-cancel {
+  background-color: transparent !important;
+  color: #4a5568 !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  padding: 0.625rem 1.5rem !important;
+  border-radius: 6px !important;
+  border: 1px solid #e2e8f0 !important;
+  transition: all 0.2s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  margin-right: 0.5rem !important;
+  
+  &:hover {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e0 !important;
+    transform: translateY(-1px) !important;
+  }
+  
+  &:active {
+    transform: translateY(0) !important;
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(210, 214, 220, 0.5) !important;
+  }
+}
+
+/* Close Button */
+.swal2-close {
+  color: #a0aec0 !important;
+  font-size: 1.5rem !important;
+  transition: color 0.2s ease !important;
+  
+  &:hover {
+    color: #718096 !important;
+  }
+}
+
+/* Animation */
+.swal2-show {
+  animation: swal2-show 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.swal2-hide {
+  animation: swal2-hide 0.3s ease forwards !important;
+}
+
+@keyframes swal2-show {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes swal2-hide {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+  .swal2-popup {
+    width: 90vw !important;
+    padding: 1.25rem !important;
+  }
+  
+  .swal2-actions {
+    flex-wrap: wrap !important;
+  }
+  
+  .swal2-confirm, 
+  .swal2-deny, 
+  .swal2-cancel {
+    width: 100% !important;
+    margin: 0.25rem 0 !important;
+  }
+  
+  .swal2-icon {
+    width: 4em !important;
+    height: 4em !important;
+    margin: 0.75em auto 1em !important;
+    
+    .swal2-icon-content {
+      font-size: 2em !important;
+    }
+  }
+}

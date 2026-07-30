@@ -1,0 +1,171 @@
+// Top Navbar Styles (Welcome message)
+header.top-navbar {
+ background: linear-gradient(135deg, #F47C2C 0%, #D9641A 100%);
+ box-shadow: 0 2px 4px rgba(54, 168, 205, 0.3);
+  color: #ffffff;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 12.3px;
+  font-weight: 600;
+  height: 20.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(54, 168, 205, 0.3);
+
+  .welcome-message {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Full Navbar Styles
+header.navbar {
+  background-color: $background-color;
+  color: $black;
+  @include box-shadow;
+  padding: 0;
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .container-fluid {
+    height: 100%;
+    padding: 0 20px;
+  }
+
+  .navbar-content-wrapper {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+  }
+
+  app-sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-right: 20px;
+    align-self: center;
+  }
+
+  .navbar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+  }
+
+  .search-container {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .search-input {
+      width: 100%;
+      padding: 8px 15px;
+      padding-right: 40px;
+      outline: none;
+      transition: all 0.3s ease;
+      height: 40px;
+      border: 1px solid #eff0f1;
+      border-radius: 50px;
+      background-color: #f6f7fb;
+
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+      }
+    }
+
+    .search-button {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: $secondary-color;
+      cursor: pointer;
+      padding: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+
+  app-navbar {
+    margin-left: auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 992px) {
+    .search-container {
+      margin: 0 15px;
+      max-width: 400px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    height: 70px;
+
+    .container-fluid {
+      padding: 0 15px;
+    }
+
+    .search-container {
+      max-width: 300px;
+      margin: 0 10px;
+
+      .search-input {
+        height: 36px;
+        font-size: 14px;
+      }
+    }
+
+    app-sidebar {
+      margin-right: 10px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    height: 60px;
+
+    .search-container {
+      max-width: 200px;
+      margin: 0 5px;
+
+      .search-input {
+        height: 32px;
+        padding: 8px 12px;
+        padding-right: 35px;
+        font-size: 13px;
+      }
+
+      .search-button {
+        right: 12px;
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    app-sidebar {
+      margin-right: 5px;
+    }
+  }
+}

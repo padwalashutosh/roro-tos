@@ -1,0 +1,218 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Vessel Vehicle Driver Assignments</h4>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <div class="card__body">
+
+                        <!-- ── Search + Filters ────────────────────── -->
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+
+                                    <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Driver / VIN / Vessel / Zone</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <div class="col-12 col-md-4 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Status</mat-label>
+                                            <mat-select formControlName="statusFilter">
+                                                <mat-option value="">All</mat-option>
+                                                <mat-option value="true">Active</mat-option>
+                                                <mat-option value="false">Inactive</mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="slot-summary-row">
+
+                            <div class="slot-summary-card">
+                                <span class="slot-summary-label">Total</span>
+                                <span class="slot-summary-value total">{{ totalCount }}</span>
+                            </div>
+
+                            <div class="slot-summary-divider"></div>
+
+                            <div class="slot-summary-card">
+                                <span class="slot-summary-label">Assigned</span>
+                                <span class="slot-summary-value allocated">{{ assignedCount }}</span>
+                            </div>
+
+                            <div class="slot-summary-divider"></div>
+
+                            <div class="slot-summary-card">
+                                <span class="slot-summary-label">In Progress</span>
+                                <span class="slot-summary-value inprogress">{{ inProgressCount }}</span>
+                            </div>
+
+                            <div class="slot-summary-divider"></div>
+
+                            <div class="slot-summary-card">
+                                <span class="slot-summary-label">Completed</span>
+                                <span class="slot-summary-value completed">{{ completedCount }}</span>
+                            </div>
+
+                        </div>
+
+                        <!-- ── Table ───────────────────────────────── -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <!-- Sr No -->
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Driver -->
+                                <ng-container matColumnDef="driver">
+                                    <th mat-header-cell *matHeaderCellDef>Driver</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <div class="driver-cell">
+                                            <span>
+                                                {{ element.driverOnDuty?.driver?.firstName }}
+                                                {{ element.driverOnDuty?.driver?.middleName }}
+                                                {{ element.driverOnDuty?.driver?.lastName }}
+                                            </span>
+                                        </div>
+                                    </td>
+                                </ng-container>
+
+                                <!-- VIN -->
+                                <ng-container matColumnDef="vin">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.vehicle?.vin)">
+                                        {{ element.vehicle?.vin || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Vehicle Make -->
+                                <ng-container matColumnDef="make">
+                                    <th mat-header-cell *matHeaderCellDef>Make</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.vehicle?.make?.name)">
+                                        {{ element.vehicle?.make?.name || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Vehicle Model -->
+                                <ng-container matColumnDef="model">
+                                    <th mat-header-cell *matHeaderCellDef>Model</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.vehicle?.model?.name)">
+                                        {{ element.vehicle?.model?.name || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Vessel -->
+                                <ng-container matColumnDef="vessel">
+                                    <th mat-header-cell *matHeaderCellDef>Vessel</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.vessel?.vesselName)">
+                                        {{ element.vessel?.vesselName || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Movement -->
+                                <ng-container matColumnDef="movementCategory">
+                                    <th mat-header-cell *matHeaderCellDef>Movement</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.driverOnDuty?.movementCategory?.name)">
+                                        {{ element.driverOnDuty?.movementCategory?.name || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Shift -->
+                                <ng-container matColumnDef="shift">
+                                    <th mat-header-cell *matHeaderCellDef>Shift</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.driverOnDuty?.shift?.shiftName)">
+                                        {{ element.driverOnDuty?.shift?.shiftName || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Duty Date -->
+                                <ng-container matColumnDef="dutyDate">
+                                    <th mat-header-cell *matHeaderCellDef>Duty Date</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ formatDate(element.driverOnDuty?.dutyDate) }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Start Time -->
+                                <ng-container matColumnDef="startTime">
+                                    <th mat-header-cell *matHeaderCellDef>Start Time</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.driverOnDuty?.shift?.startTime || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- End Time -->
+                                <ng-container matColumnDef="endTime">
+                                    <th mat-header-cell *matHeaderCellDef>End Time</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.driverOnDuty?.shift?.endTime || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Assignment Status -->
+                                <ng-container matColumnDef="assignmentStatus">
+                                    <th mat-header-cell *matHeaderCellDef>Assignment Status</th>
+                                    <td mat-cell *matCellDef="let element"
+                                        [ngClass]="getAlign(element.assignmentStatus?.name)">
+                                        {{ element.assignmentStatus?.name || '—' }}
+                                    </td>
+                                </ng-container>
+
+                                <!-- Active Status -->
+                                <ng-container matColumnDef="isActive">
+                                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="table-transaction-status-badge"
+                                            [ngClass]="element.isActive ? 'status-registered' : 'status-cancelled'">
+                                            {{ element.isActive ? 'Active' : 'Inactive' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="!dataSource?.data?.length" class="text-center p-4">
+                                <p>No records found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" showFirstLastButtons>
+                        </mat-paginator>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,349 @@
+<div class="main-content">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+
+        <div class="card__header">
+          <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <h4 class="card__title mb-0">Unloading Bay Operations</h4>
+          </div>
+        </div>
+
+        <!-- Form Panel -->
+        <div class="card">
+          <div class="card__body">
+            <form [formGroup]="unloadingBayForm" class="form" autocomplete="off">
+              <div class="row">
+
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field readonly-field">
+                    <mat-label>Trailer No</mat-label>
+                    <input matInput formControlName="trailerNo" readonly required>
+                    <span matSuffix class="suffix-buttons">
+                      <button mat-icon-button color="primary" (click)="openTrailerPopup()" type="button"
+                        matTooltip="Select Trailer">
+                        <mat-icon>search</mat-icon>
+                      </button>
+                      <button *ngIf="unloadingBayForm.get('trailerNo')?.value" mat-icon-button color="warn"
+                        (click)="clearTrailerNo()" type="button" matTooltip="Clear">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                    </span>
+                    <mat-hint align="end" style="font-size: 0.65rem;">Tap icon to choose</mat-hint>
+                    <mat-error *ngIf="unloadingBayForm.get('trailerNo')?.hasError('required')">
+                      Trailer No required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Bay No</mat-label>
+                    <input matInput formControlName="bayNo" appTrim maxlength="50">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3">
+                  <div class="date-time-container">
+                    <mat-form-field class="form-field">
+                      <mat-label>Start Date & Time</mat-label>
+                      <input matInput [ngxMatDatetimePicker]="startDTPicker" formControlName="startDateTime"
+                        placeholder="Select start date and time" readonly>
+                      <span matSuffix class="suffix-buttons">
+                        <button *ngIf="!isViewMode && unloadingBayForm.get('startDateTime')?.value" mat-icon-button
+                          matSuffix color="warn" (click)="unloadingBayForm.get('startDateTime').setValue(null)"
+                          type="button" matTooltip="Clear Start Date & Time">
+                          <mat-icon>close</mat-icon>
+                        </button>
+                        <ngx-mat-datepicker-toggle matSuffix [for]="startDTPicker"></ngx-mat-datepicker-toggle>
+                        <ngx-mat-datetime-picker #startDTPicker [showSeconds]="false" [defaultTime]="[0,0]"
+                          [enableMeridian]="false">
+                          <ngx-mat-datepicker-actions>
+                            <button mat-button ngxMatDatepickerCancel>Cancel</button>
+                            <button mat-raised-button color="primary" ngxMatDatepickerApply>Apply</button>
+                          </ngx-mat-datepicker-actions>
+                        </ngx-mat-datetime-picker>
+                      </span>
+                      <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                        Tap icon to select date &amp; time
+                      </mat-hint>
+                      <mat-error *ngIf="unloadingBayForm.get('startDateTime')?.hasError('required')">
+                        Start Date &amp; Time is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <div class="col-sm-3">
+                  <div class="date-time-container">
+                    <mat-form-field class="form-field">
+                      <mat-label>End Date & Time</mat-label>
+                      <input matInput [ngxMatDatetimePicker]="endDTPicker" formControlName="endDateTime"
+                        placeholder="Select end date and time" readonly>
+                      <span matSuffix class="suffix-buttons">
+                        <button *ngIf="!isViewMode && unloadingBayForm.get('endDateTime')?.value" mat-icon-button
+                          matSuffix color="warn" (click)="unloadingBayForm.get('endDateTime').setValue(null)"
+                          type="button" matTooltip="Clear End Date & Time">
+                          <mat-icon>close</mat-icon>
+                        </button>
+                        <ngx-mat-datepicker-toggle matSuffix [for]="endDTPicker"></ngx-mat-datepicker-toggle>
+                        <ngx-mat-datetime-picker #endDTPicker [showSeconds]="false" [defaultTime]="[0,0]"
+                          [enableMeridian]="false">
+                          <ngx-mat-datepicker-actions>
+                            <button mat-button ngxMatDatepickerCancel>Cancel</button>
+                            <button mat-raised-button color="primary" ngxMatDatepickerApply>Apply</button>
+                          </ngx-mat-datepicker-actions>
+                        </ngx-mat-datetime-picker>
+                      </span>
+                      <mat-hint *ngIf="!isViewMode" align="end" style="font-size: 0.65rem;">
+                        Tap icon to select date &amp; time
+                      </mat-hint>
+                      <mat-error *ngIf="unloadingBayForm.get('endDateTime')?.hasError('required')">
+                        End Date &amp; Time is required
+                      </mat-error>
+                      <mat-error *ngIf="unloadingBayForm.hasError('endBeforeStart')">
+                        ETD cannot be earlier than or same as Start Date &amp; Time
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <!-- <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Vehicle Count</mat-label>
+                    <input matInput type="number" formControlName="vehicleCount" min="0">
+                    <mat-error *ngIf="unloadingBayForm.get('vehicleCount')?.hasError('required')">
+                      Vehicle Count is required
+                    </mat-error>
+                    <mat-error *ngIf="unloadingBayForm.get('vehicleCount')?.hasError('min')">
+                      Vehicle Count must be 0 or greater
+                    </mat-error>
+                  </mat-form-field>
+                </div> -->
+
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Declared Count</mat-label>
+                    <input matInput type="number" formControlName="declaredCount" min="0">
+                    <mat-error *ngIf="unloadingBayForm.get('declaredCount')?.hasError('required')">
+                      Declared Count is required
+                    </mat-error>
+                    <mat-error *ngIf="unloadingBayForm.get('declaredCount')?.hasError('min')">
+                      Declared Count must be 0 or greater
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Unloaded Count</mat-label>
+                    <input matInput type="number" formControlName="unloadedCount" min="0">
+                    <mat-error *ngIf="unloadingBayForm.get('unloadedCount')?.hasError('required')">
+                      Unloaded Count is required
+                    </mat-error>
+                    <mat-error *ngIf="unloadingBayForm.get('unloadedCount')?.hasError('min')">
+                      Unloaded Count must be 0 or greater
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Operator Name</mat-label>
+                    <input matInput formControlName="operatorName" appTrim maxlength="100">
+                    <mat-error *ngIf="unloadingBayForm.get('operatorName')?.hasError('required')">
+                      Operator Name is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field">
+                    <mat-label>Role Name</mat-label>
+                    <input matInput formControlName="supervisorName" appTrim >
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3" *ngIf="showExceptionFields">
+                  <mat-form-field class="form-field">
+                    <mat-label>Exception Ticket No</mat-label>
+                    <input matInput formControlName="exceptionTicketNo" readonly>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3" *ngIf="showExceptionFields">
+                  <mat-form-field class="form-field">
+                    <mat-label>Exception Reason</mat-label>
+                    <input matInput formControlName="exceptionReason" appTrim maxlength="200">
+                    <mat-error *ngIf="unloadingBayForm.get('exceptionReason')?.hasError('required')">
+                      Exception Reason is required when counts mismatch
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-3">
+                  <mat-form-field class="form-field" appearance="outline">
+                    <mat-label>Remarks</mat-label>
+                    <textarea matInput formControlName="remarks" appTrim rows="3" maxlength="300"></textarea>
+                    <mat-hint align="end">{{ unloadingBayForm.get('remarks')?.value?.length || 0 }}/300</mat-hint>
+                  </mat-form-field>
+                </div>
+
+              </div>
+
+              <!-- Exception Warning Banner -->
+              <div class="row" *ngIf="showExceptionFields">
+                <div class="col-12">
+                  <div class="alert alert-warning d-flex align-items-center" role="alert"
+                    style="border-radius: 6px; padding: 10px 16px; font-size: 0.875rem; margin-bottom: 8px;">
+                    <mat-icon style="margin-right: 8px; color: #856404;">warning</mat-icon>
+                    <span>
+                      <strong>Count Mismatch Detected!</strong> Unloaded count does not equal declared count.
+                      An exception ticket will be generated and supervisor approval is required.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button mat-raised-button type="button" class="button button--primary" (click)="saveUnloadingBay()">
+                  <mat-icon>save</mat-icon>{{ isEditMode ? 'Update' : 'Save' }}
+                </button>
+                <button mat-raised-button type="button" class="button button--warn" (click)="closeForm()">
+                  Cancel
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Search & Table Panel -->
+        <div class="card">
+          <div class="card__body">
+            <form class="form" [formGroup]="searchForm" autocomplete="off">
+              <div class="search-form-container">
+                <div class="row align-items-center">
+                  <div class="col-12 col-md-8 mb-3 mb-md-0">
+                    <mat-form-field class="form-field search-input" appearance="outline">
+                      <mat-label>Search by Bay No, Operator Name</mat-label>
+                      <input matInput formControlName="searchQuery" appTrim>
+                      <span matSuffix class="suffix-buttons">
+                        <button mat-icon-button color="warn" *ngIf="searchForm.get('searchQuery')?.value"
+                          (click)="clearSearch()" matTooltip="Clear Search">
+                          <mat-icon>close</mat-icon>
+                        </button>
+                      </span>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <mat-form-field class="form-field">
+                      <mat-label>Status</mat-label>
+                      <mat-select formControlName="statusFilter">
+                        <mat-option value="">All</mat-option>
+                        <mat-option value="Started">Started</mat-option>
+                        <mat-option value="In Progress">In Progress</mat-option>
+                        <mat-option value="Completed">Completed</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Table -->
+            <div class="table__responsive">
+              <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                <ng-container matColumnDef="srno">
+                  <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                  <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                    {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="bayNo">
+                  <th mat-header-cell *matHeaderCellDef>Bay No</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.bayNo)">{{ element.bayNo }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="startTime">
+                  <th mat-header-cell *matHeaderCellDef>Start Date & Time</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.startDateTime)">
+                    {{ element.startDateTime | date:'dd/MM/yyyy HH:mm' }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="endTime">
+                  <th mat-header-cell *matHeaderCellDef>End Date & Time</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.endDateTime)">
+                    {{ element.endDateTime | date:'dd/MM/yyyy HH:mm' }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="declaredCount">
+                  <th mat-header-cell *matHeaderCellDef>Declared Count</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.declaredCount)">
+                    {{ element.declaredCount }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="unloadedCount">
+                  <th mat-header-cell *matHeaderCellDef>Unloaded Count</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.unloadedCount)">
+                    {{ element.unloadedCount }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="operatorName">
+                  <th mat-header-cell *matHeaderCellDef>Operator Name</th>
+                  <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.operatorName)">
+                    {{ element.operatorName }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="status">
+                  <th mat-header-cell *matHeaderCellDef>Status</th>
+                  <td mat-cell *matCellDef="let element">
+                    <span class="table-transaction-status-badge table-badge" [class]="getStatusClass(element.status)"
+                      style="white-space: nowrap;">
+                      {{ element.status }}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let element">
+                    <span class="inline-action-buttons">
+                      <button mat-icon-button type="button" color="primary" (click)="editForm(element)"
+                        matTooltip="Edit">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button type="button" color="warn" (click)="deleteForm(element)"
+                        matTooltip="Delete">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </span>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+
+              <div *ngIf="!dataSource || dataSource.data.length === 0" class="text-center">
+                <p class="text-muted">No records found</p>
+              </div>
+            </div>
+
+            <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+              [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" showFirstLastButtons>
+            </mat-paginator>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,176 @@
+<div class="main-content">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+
+        <!-- HEADER -->
+        <div class="card__header">
+          <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <h4 class="card__title mb-0">Workflow Definition</h4>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="card">
+          <div class="card__body">
+            <form [formGroup]="workflowForm" class="form">
+
+              <div class="row">
+
+                <!-- Workflow Name -->
+                <div class="col-sm-4">
+                  <mat-form-field class="form-field">
+                    <mat-label>Workflow Name</mat-label>
+                    <input matInput formControlName="workflowName" required>
+                    <mat-error *ngIf="workflowForm.get('workflowName')?.hasError('required')">
+                      Workflow Name is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Entity Type -->
+                <div class="col-sm-4">
+                  <mat-form-field class="form-field">
+                    <mat-label>Entity Type</mat-label>
+                    <mat-select formControlName="entityType" required>
+                      <mat-option value="ORDER">Order</mat-option>
+                      <mat-option value="INVOICE">Invoice</mat-option>
+                      <mat-option value="DELIVERY">Delivery</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="workflowForm.get('entityType')?.hasError('required')">
+                      Entity Type is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <!-- Status (Edit Mode Only) -->
+                <div class="col-sm-4" *ngIf="isEditMode">
+                  <mat-form-field class="form-field">
+                    <mat-label>Status</mat-label>
+                    <mat-select formControlName="status">
+                      <mat-option [value]="true">Active</mat-option>
+                      <mat-option [value]="false">Inactive</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+              </div>
+
+              <!-- BUTTONS -->
+              <div class="form-actions">
+                <button mat-raised-button class="button button--primary" (click)="saveWorkflow()">
+                  <mat-icon>save</mat-icon>
+                  {{ isEditMode ? 'Update' : 'Save' }}
+                </button>
+
+                <button mat-raised-button class="button button--warn" (click)="closeForm()">
+                  Cancel
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="card">
+          <div class="card__body">
+
+            <form [formGroup]="searchForm" class="form">
+              <div class="row">
+
+                <div class="col-md-8">
+                  <mat-form-field class="form-field">
+                    <mat-label>Search Workflow</mat-label>
+                    <input matInput formControlName="searchQuery">
+                  </mat-form-field>
+                </div>
+
+                <div class="col-md-4">
+                  <mat-form-field class="form-field">
+                    <mat-label>Status</mat-label>
+                    <mat-select formControlName="statusFilter">
+                      <mat-option value="">All</mat-option>
+                      <mat-option value="true">Active</mat-option>
+                      <mat-option value="false">Inactive</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+              </div>
+            </form>
+
+            <!-- TABLE -->
+            <div class="table__responsive">
+              <table mat-table [dataSource]="dataSource">
+
+                <!-- SR NO -->
+                <ng-container matColumnDef="srno">
+                  <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                  <td mat-cell *matCellDef="let row; let i = index">
+                    {{ i + 1 }}
+                  </td>
+                </ng-container>
+
+                <!-- ID -->
+                <ng-container matColumnDef="workflowId">
+                  <th mat-header-cell *matHeaderCellDef>Workflow ID</th>
+                  <td mat-cell *matCellDef="let element">
+                    {{ element.workflowId }}
+                  </td>
+                </ng-container>
+
+                <!-- NAME -->
+                <ng-container matColumnDef="workflowName">
+                  <th mat-header-cell *matHeaderCellDef>Workflow Name</th>
+                  <td mat-cell *matCellDef="let element">
+                    {{ element.workflowName }}
+                  </td>
+                </ng-container>
+
+                <!-- ENTITY -->
+                <ng-container matColumnDef="entityType">
+                  <th mat-header-cell *matHeaderCellDef>Entity Type</th>
+                  <td mat-cell *matCellDef="let element">
+                    {{ element.entityType }}
+                  </td>
+                </ng-container>
+
+                <!-- STATUS -->
+                <ng-container matColumnDef="status">
+                  <th mat-header-cell *matHeaderCellDef>Status</th>
+                  <td mat-cell *matCellDef="let element">
+                    <span class="status-badge"
+                          [class.active]="element.status"
+                          [class.inactive]="!element.status">
+                      {{ element.status ? 'Active' : 'Inactive' }}
+                    </span>
+                  </td>
+                </ng-container>
+
+                <!-- ACTIONS -->
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let element">
+                    <button mat-icon-button color="primary" (click)="editWorkflow(element)">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="deleteWorkflow(element)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Unloading Bay Assign</h4>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+
+                        <!-- Filters Section -->
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+
+                                    <!-- Search by Appointment No / Trailer No -->
+                                    <div class="col-12 col-md-4 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Appointment No / Trailer No</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+                                            <!-- <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button> -->
+                                        </mat-form-field>
+                                    </div>
+
+                                    <!-- Buttons -->
+                                    <div class="col-12 col-md-4 mb-3 d-flex gap-2 align-items-center">
+                                        <button mat-raised-button type="button" class="button button--primary"
+                                            (click)="applyFilters()">
+                                            Search
+                                        </button>
+                                        <button mat-raised-button type="button" class="button button--warn"
+                                            (click)="clearSearch()">
+                                            <mat-icon>refresh</mat-icon> Clear
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table Section -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="appointmentNo">
+                                    <th mat-header-cell *matHeaderCellDef>Appointment No</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.appointmentId)">
+                                        {{ element.appointmentId }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="trailerNo">
+                                    <th mat-header-cell *matHeaderCellDef>Trailer No</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.trailerNo)">
+                                        {{ element.trailerNo }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="unloadingBay">
+                                    <th mat-header-cell *matHeaderCellDef>Unloading Bay</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.unloadingBay)">
+                                        {{ element.unloadingBay }}
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="dataSource.data.length === 0" class="text-center p-4">
+                                <p>No records found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

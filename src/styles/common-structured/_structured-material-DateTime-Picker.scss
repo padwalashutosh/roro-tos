@@ -1,0 +1,160 @@
+/* DateTime Picker Customization */
+.ngx-mat-datetime-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Calendar Styling */
+.mat-calendar {
+  background: white;
+  color: #333;
+}
+
+.mat-calendar-header {
+  background: $primary-color !important;
+}
+
+.mat-calendar-period-button .mdc-button__label {
+  color: white !important;
+  font-weight: 500;
+}
+
+.mat-calendar-controls .mat-mdc-icon-button {
+  color: white !important;
+}
+
+/* Calendar Body */
+.mat-calendar-body-cell-content {
+  color: #333;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.mat-calendar-body-selected {
+  background-color: $primary-color !important;
+  color: white !important;
+}
+
+.mat-calendar-body-today {
+  border-color: $primary-color !important;
+}
+
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content {
+  background-color: lighten($primary-color, 40%);
+}
+
+/* Time Picker Styling */
+.time-container {
+  background: white !important;
+  color: #333 !important;
+  padding: 16px;
+}
+
+.time-container-clock {
+  background: white !important;
+  color: #333 !important;
+}
+
+.time-container-body-cell-content {
+  color: #333 !important;
+}
+
+.time-container .mat-mdc-input-element {
+  color: #333 !important;
+  background: white !important;
+}
+
+/* AM/PM Buttons Styling - Force Show */
+.time-period {
+  display: flex !important;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 8px;
+}
+
+.time-period .mdc-button {
+  color: #333 !important;
+  border: 1px solid #ddd;
+  margin: 0 4px;
+  min-width: 60px;
+}
+
+.time-period .mdc-button.mat-primary {
+  background-color: $primary-color !important;
+  color: white !important;
+  border-color: $primary-color;
+}
+
+/* Time Toggle Buttons */
+.mat-timepicker-toggle {
+  display: flex !important;
+}
+
+.mat-timepicker-toggle .mdc-button {
+  background: transparent;
+}
+
+/* Datepicker Actions Styling */
+.mat-datepicker-actions {
+  display: flex !important;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid #e0e0e0;
+  background: #e4e4e4;
+  border-radius: 0 0 8px 8px;
+  gap: 8px;
+}
+
+.cancel-btn {
+  color: #666;
+  border: 1px solid #ddd;
+  background: white;
+  
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
+.apply-btn {
+  background: $primary-color !important;
+  color: white !important;
+  
+  &:hover {
+    background: darken($primary-color, 10%) !important;
+  }
+}
+
+/* Ensure AM/PM is visible in time picker */
+.ngx-mat-timepicker {
+  .mat-mdc-button-toggle-group {
+    display: flex !important;
+    visibility: visible !important;
+  }
+  
+  .mat-mdc-button-toggle {
+    display: flex !important;
+    visibility: visible !important;
+  }
+}
+
+/* Overlay Backdrop */
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .ngx-mat-datetime-content {
+    width: 280px;
+  }
+  
+  .time-period .mdc-button {
+    min-width: 50px;
+    font-size: 12px;
+  }
+  
+  .mat-datepicker-actions {
+    padding: 8px 12px;
+  }
+}

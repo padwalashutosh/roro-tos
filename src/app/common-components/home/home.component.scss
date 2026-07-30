@@ -1,0 +1,481 @@
+// ── Date Filter Bar ───────────────────────────────────────────────────────────
+.date-filter-bar {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.date-filter-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-filter-icon { font-size: 15px; color: #F47C2C; }
+
+.date-filter-label { font-size: 13px; font-weight: 700; color: #374151; }
+
+.date-filter-right { position: relative; }
+
+// Single trigger field
+.date-range-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 310px;
+  user-select: none;
+
+  &:hover { border-color: #F47C2C; background: #fff; }
+}
+
+.date-range-field-icon { font-size: 13px; color: #F47C2C; flex-shrink: 0; }
+
+.date-range-field-text { flex: 1; font-size: 13px; font-weight: 600; color: #1f2937; white-space: nowrap; }
+
+.date-range-chevron {
+  font-size: 11px; color: #9ca3af; transition: transform 0.2s; flex-shrink: 0;
+  &.rotated { transform: rotate(180deg); color: #F47C2C; }
+}
+
+// ── Dropdown ──────────────────────────────────────────────────────────────────
+.drp-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.14);
+  display: flex;
+  overflow: hidden;
+  animation: dropIn 0.15s ease;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Presets sidebar ───────────────────────────────────────────────────────────
+.drp-presets {
+  width: 160px;
+  border-right: 1px solid #f0f0f0;
+  padding: 10px 0;
+  flex-shrink: 0;
+}
+
+.drp-preset-item {
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+
+  &:hover { background: #fff7ed; color: #F47C2C; }
+
+  &.active {
+    background: #F47C2C;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+// ── Calendars ─────────────────────────────────────────────────────────────────
+.drp-calendars-wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 14px;
+}
+
+.drp-calendars {
+  display: flex;
+  gap: 24px;
+}
+
+.drp-calendar {
+  width: 224px;
+}
+
+.drp-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.drp-cal-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.drp-nav-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: #f3f4f6;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  font-size: 11px;
+  transition: background 0.15s;
+
+  &:hover { background: #F47C2C; color: #fff; }
+}
+
+.drp-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.drp-day-label {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9ca3af;
+  padding: 4px 0 6px;
+  text-transform: uppercase;
+}
+
+.drp-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+
+  &:hover:not(.disabled):not(.empty) {
+    background: #ffedd5;
+    color: #F47C2C;
+  }
+
+  &.empty { cursor: default; }
+
+  &.today {
+    font-weight: 800;
+    color: #F47C2C;
+  }
+
+  &.selected-start,
+  &.selected-end {
+    background: #F47C2C !important;
+    color: #fff !important;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  &.in-range {
+    background: #fff1e6;
+    color: #c2410c;
+    border-radius: 0;
+  }
+
+  &.disabled {
+    color: #d1d5db;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// ── Time row ──────────────────────────────────────────────────────────────────
+.drp-time-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.drp-time-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  flex: 1;
+}
+
+.drp-time-select {
+  height: 30px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2937;
+  background: #f9fafb;
+  outline: none;
+  cursor: pointer;
+  width: 52px;
+
+  &:focus { border-color: #F47C2C; }
+}
+
+.drp-time-sep { font-weight: 700; color: #9ca3af; font-size: 13px; }
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+.drp-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.drp-cancel-btn {
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover { border-color: #9ca3af; color: #374151; }
+}
+
+.drp-apply-btn {
+  height: 34px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: #F47C2C;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.2s;
+  &:hover { background: #e06b1a; }
+}
+
+.drp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+// ── Stat Section ──────────────────────────────────────────────────────────────
+.stat-section {
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.section-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.stat-cards-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.stat-cards-empty { font-size: 13px; color: #9ca3af; padding: 8px 4px; }
+
+.stat-card {
+  border-radius: 12px;
+  padding: 12px 14px 10px;
+  min-width: 110px;
+  flex: 1;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.09); }
+  h3 { font-size: 26px; font-weight: 800; margin: 0 0 4px; line-height: 1; }
+  p  { font-size: 11px; font-weight: 500; margin: 0; line-height: 1.3; opacity: 0.75; }
+}
+
+.card-green  { background: linear-gradient(135deg,#f0fdf4,#dcfce7); h3{color:#15803d} p{color:#166534} }
+.card-orange { background: linear-gradient(135deg,#fff7ed,#ffedd5); h3{color:#c2410c} p{color:#9a3412} }
+.card-yellow { background: linear-gradient(135deg,#fefce8,#fef9c3); h3{color:#a16207} p{color:#854d0e} }
+.card-blue   { background: linear-gradient(135deg,#eff6ff,#dbeafe); h3{color:#1d4ed8} p{color:#1e40af} }
+.card-purple { background: linear-gradient(135deg,#faf5ff,#ede9fe); h3{color:#7c3aed} p{color:#6d28d9} }
+.card-red    { background: linear-gradient(135deg,#fff1f2,#ffe4e6); h3{color:#be123c} p{color:#9f1239} }
+.card-teal   { background: linear-gradient(135deg,#f0fdfa,#ccfbf1); h3{color:#0f766e} p{color:#115e59} }
+.card-pink   { background: linear-gradient(135deg,#fdf2f8,#fce7f3); h3{color:#be185d} p{color:#9d174d} }
+
+// ── Tracking ──────────────────────────────────────────────────────────────────
+.tracking-section { background:#fff; padding:16px 18px; border-radius:14px; margin-bottom:14px; box-shadow:0 2px 10px rgba(0,0,0,0.05); }
+.section-header { margin-bottom: 12px; }
+.section-title { font-size:15px; font-weight:700; color:#1f2937; margin:0; }
+.tracking-box { display:flex; gap:10px; }
+.tracking-input { flex:1; height:44px; border:1px solid #e1e1e1; border-radius:10px; padding:0 14px; font-size:14px; outline:none; transition:border-color 0.3s; &:focus{border-color:#F47C2C;} }
+.tracking-btn { background:#F47C2C; color:#fff; border:none; border-radius:10px; padding:0 22px; font-weight:600; cursor:pointer; min-width:130px; height:44px; font-size:14px; }
+.tracking-clear-btn { background:#ececec; color:#333; border:none; border-radius:10px; padding:0 18px; font-weight:600; cursor:pointer; height:44px; font-size:14px; }
+.tracking-result { margin-top:14px; border:1px solid #ececec; border-radius:14px; padding:20px; }
+.tracking-result-header { display:flex; align-items:center; gap:20px; }
+.tracking-icon { width:60px; height:60px; border-radius:50%; background:#eef8f1; display:flex; align-items:center; justify-content:center; i{font-size:26px;color:#2ca24c;} }
+.tracking-details { flex:1; }
+.tracking-number { margin:0 0 10px; font-size:26px; font-weight:700; color:#1f2937; }
+.tracking-status-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.status-chip { display:flex; align-items:center; gap:8px; background:#e8f7ee; color:#179c52; padding:8px 18px; border-radius:30px; font-size:14px; font-weight:600; i{font-size:15px;} }
+
+// ── Bottom Row ────────────────────────────────────────────────────────────────
+// Driver Performance : Damaged Vehicles is now a 55/45 width split, and both
+// cards share a fixed height so the damaged-vehicles card can never grow
+// taller than the chart — extra vehicles scroll inside it instead.
+.bottom-row { display:flex; gap:14px; margin-bottom:14px; align-items:stretch; }
+
+.chart-card {
+  flex: 55;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  background:#fff; padding:16px 18px; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,0.05); min-width:0;
+}
+.chart-container { flex:1; min-height:0; margin-top:12px; }
+
+// ── Damaged ───────────────────────────────────────────────────────────────────
+.damaged-vehicles-section {
+  flex: 45;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:#fff; border-radius:14px; padding:16px 18px; box-shadow:0 2px 10px rgba(0,0,0,0.05); min-width:0;
+}
+.damaged-header { flex: 0 0 auto; display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.damaged-title { font-size:15px; font-weight:700; color:#1f2937; margin:0; }
+.damaged-count { display:inline-flex; align-items:center; justify-content:center; background:#fee2e2; color:#e53e3e; font-size:11px; font-weight:700; border-radius:20px; padding:2px 8px; margin-left:6px; }
+.view-all-btn { background:transparent; border:1px solid #e5e7eb; color:#374151; border-radius:8px; padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px; transition:all 0.2s; white-space:nowrap; &:hover{border-color:#F47C2C;color:#F47C2C;background:#fff7ed;} }
+.damaged-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px; // keeps content clear of the scrollbar
+
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 4px; }
+  &::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+}
+
+// updated: align-items flex-start + gap, so the right side can wrap onto a 2nd line
+// of tags without breaking the layout when a vehicle has multiple checklist entries
+.damaged-item { background:#f9fafb; border:1px solid #f0f0f0; border-radius:10px; padding:10px 12px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; transition:all 0.2s; &:hover{background:#fff7ed;border-color:#fed7aa;box-shadow:0 2px 6px rgba(244,124,44,0.08);} }
+.damaged-item-left { display:flex; align-items:center; gap:10px; min-width:0; }
+.damaged-car-icon { width:34px; height:34px; border-radius:8px; background:#fee2e2; display:flex; align-items:center; justify-content:center; flex-shrink:0; i{font-size:14px;color:#e53e3e;} }
+.damaged-vin-info { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.damaged-vin { font-size:12px; font-weight:600; color:#1f2937; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.damaged-location { font-size:11px; color:#9ca3af; white-space:nowrap; i{margin-right:3px;font-size:10px;color:#F47C2C;} } // no longer rendered, kept in case it's reused later
+
+// new: wraps one pill per checklist entry, right-aligned against the VIN
+.damage-tags { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; max-width:55%; }
+
+.damage-tag { padding:4px 10px; border-radius:20px; font-size:10px; font-weight:700; letter-spacing:0.3px; flex-shrink:0; }
+.tag-exterior    { color:#ea580c; background:#ffedd5; }
+.tag-interior    { color:#db2777; background:#fce7f3; }
+.tag-tyres       { color:#7c3aed; background:#ede9fe; }
+.tag-electronics { color:#0f766e; background:#ccfbf1; }
+.tag-identification { color:#1d4ed8; background:#dbeafe; }
+.tag-documents       { color:#a16207; background:#fef9c3; }
+.tag-default          { color:#6b7280; background:#f3f4f6; }
+
+// ── Damaged Vehicles Pagination ──────────────────────────────────────────────
+// Pinned to the bottom of the fixed-height card (flex: 0 0 auto — never
+// shrinks, never scrolls). Compacted so it fits on one line at the 45% width.
+.damaged-vehicles-section {
+
+  mat-paginator {
+    flex: 0 0 auto;
+    display: block;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  // host element's own background — needs ::ng-deep + !important to beat
+  // Material's internal rule, which is otherwise more specific
+  ::ng-deep .mat-mdc-paginator {
+    background: transparent !important;
+  }
+
+  ::ng-deep .mat-mdc-paginator-container {
+    min-height: auto;
+    padding: 0;
+    flex-wrap: nowrap;       // force one line — never wrap to a 2nd row
+    gap: 4px;
+    justify-content: space-between;
+  }
+
+  ::ng-deep .mat-mdc-paginator-page-size {
+    align-items: center;
+    margin-right: 0;
+  }
+
+  ::ng-deep .mat-mdc-paginator-page-size-label,
+  ::ng-deep .mat-mdc-paginator-range-label {
+    font-size: 11px;
+    color: #6b7280;
+    font-weight: 600;
+    white-space: nowrap;
+    margin: 0 4px;
+  }
+
+  ::ng-deep .mat-mdc-paginator-page-size-select {
+    width: 68px;
+    margin: 0;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 28px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  ::ng-deep .mat-mdc-paginator-range-actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  ::ng-deep .mat-mdc-icon-button.mat-mdc-paginator-navigation-first,
+  ::ng-deep .mat-mdc-icon-button.mat-mdc-paginator-navigation-previous,
+  ::ng-deep .mat-mdc-icon-button.mat-mdc-paginator-navigation-next,
+  ::ng-deep .mat-mdc-icon-button.mat-mdc-paginator-navigation-last {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    line-height: 28px;
+  }
+
+  ::ng-deep .mat-mdc-paginator-icon {
+    width: 16px;
+  }
+
+  ::ng-deep .mat-mdc-icon-button:not(:disabled) { color: #374151; }
+  ::ng-deep .mat-mdc-icon-button:not(:disabled):hover { color: #F47C2C; background: rgba(244,124,44,0.08); }
+}

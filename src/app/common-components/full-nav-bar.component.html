@@ -1,0 +1,23 @@
+<header class="top-navbar navbar-fixed-top" *ngIf="isLoggedIn$ | async as isLoggedIn">
+  <div class="welcome-message">Welcome to GATIVRA-TOS RO-RO</div>
+</header>
+
+<header class="navbar navbar-inverse navbar-fixed-top" role="banner" *ngIf="isLoggedIn$ | async as isLoggedIn">
+  <div class="container-fluid">
+    <div class="navbar-content-wrapper">
+      <!-- *ngIf="!showNavbarAndFooterOnly" -->
+      <app-sidebar></app-sidebar>
+
+      <div class="navbar-header">
+        <div class="search-container">
+          <input type="text" placeholder="Search..." class="search-input">
+          <button class="search-button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <app-navbar></app-navbar>
+      </div>
+    </div>
+  </div>
+</header>

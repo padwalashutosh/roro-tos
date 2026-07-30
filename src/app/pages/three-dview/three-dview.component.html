@@ -1,0 +1,56 @@
+<div class="container-app">
+
+  <!-- Top Dashboard -->
+<div class="dashboard-bar">
+
+  <div class="stat-card total">
+    <div class="label">TOTAL</div>
+    <div class="value">{{dashboardStats.totalCount}}</div>
+  </div>
+
+  <div class="stat-card hold">
+    <div class="label">HOLD</div>
+    <div class="value">{{dashboardStats.hold}}</div>
+  </div>
+
+  <div class="stat-card wash">
+    <div class="label">WASH PENDING</div>
+    <div class="value">{{dashboardStats.washPending}}</div>
+  </div>
+
+  <div class="stat-card ready">
+    <div class="label">WASH COMPLETED</div>
+    <div class="value">{{dashboardStats.washCompleted}}</div>
+  </div>
+
+  <div class="stat-card inspected">
+    <div class="label">PDI COMPLETED</div>
+    <div class="value">{{dashboardStats.pdiCompleted}}</div>
+  </div>
+
+  <div class="stat-card parked">
+    <div class="label">MAIN YARD PARKED</div>
+    <div class="value">{{dashboardStats.mainYardParked}}</div>
+  </div>
+
+  <div class="stat-card parked">
+    <div class="label">BUFFER YARD PARKED</div>
+    <div class="value">{{dashboardStats.bufferYardParked}}</div>
+  </div>
+
+</div>
+  <div #rendererContainer class="viewer">
+
+    <div class="hover-tooltip"
+         [style.top.px]="tooltipPos.y"
+         [style.left.px]="tooltipPos.x"
+         [style.display]="showTooltip ? 'block' : 'none'">
+
+      <div><b>{{ tooltipData?.vin }}</b></div>
+      <div>Yard: {{ tooltipData?.yard }}</div>
+      <div>Zone: {{ tooltipData?.zone }}</div>
+      <div>Slot: {{ tooltipData?.slot }}</div>
+    </div>
+
+  </div>
+</div>

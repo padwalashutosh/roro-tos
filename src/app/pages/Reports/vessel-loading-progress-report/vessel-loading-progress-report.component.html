@@ -1,0 +1,168 @@
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card__header">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="card__title mb-0">Vessel Loading Progress Report</h4>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+
+                        <!-- Filters Section -->
+                        <form class="form" [formGroup]="searchForm" autocomplete="off">
+                            <div class="search-form-container">
+                                <div class="row align-items-center">
+
+                                    <!-- Search by Vessel Name / Voyage No -->
+                                    <div class="col-12 col-md-6 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field search-input">
+                                            <mat-label>Search by Vessel Name / Voyage No</mat-label>
+                                            <input matInput formControlName="searchQuery" appTrim>
+                                            <button mat-icon-button matSuffix
+                                                *ngIf="searchForm.get('searchQuery')?.value" (click)="clearSearch()">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <!-- From Date -->
+                                    <div class="col-12 col-md-3 mb-2 mb-md-0">
+                                        <mat-form-field class="form-field">
+                                            <mat-label>Date</mat-label>
+                                            <input matInput [matDatepicker]="fromPicker" formControlName="fromDate">
+                                            <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+                                            <mat-datepicker #fromPicker></mat-datepicker>
+                                        </mat-form-field>
+                                    </div>
+
+                                    <!-- Buttons -->
+                                    <div class="col-12 col-md-2 mb-3 d-flex gap-2 align-items-center">
+                                        <button mat-raised-button type="button" class="button button--primary"
+                                            (click)="applyFilters()">
+                                            Search
+                                        </button>
+                                        <button mat-raised-button type="button" class="button button--warn"
+                                            (click)="clearSearch()">
+                                            <mat-icon>refresh</mat-icon> Clear
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Table Section -->
+                        <div class="table__responsive">
+                            <table mat-table [dataSource]="dataSource" class="mat-mdc-table">
+
+                                <ng-container matColumnDef="srno">
+                                    <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                                    <td mat-cell *matCellDef="let row; let i = index" [ngClass]="getAlign(i + 1)">
+                                        {{ paginator.pageIndex * paginator.pageSize + (i + 1) }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="vesselName">
+                                    <th mat-header-cell *matHeaderCellDef>Vessel Name</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.vesselName)">
+                                        {{ element.vesselName }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="voyageNo">
+                                    <th mat-header-cell *matHeaderCellDef>Voyage No</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.voyageNo)">
+                                        {{ element.voyageNo }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="vin">
+                                    <th mat-header-cell *matHeaderCellDef>VIN</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.vin)">
+                                        {{ element.vin }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="deckNo">
+                                    <th mat-header-cell *matHeaderCellDef>Deck No</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.deckNo)">
+                                        {{ element.deckNo }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="laneNo">
+                                    <th mat-header-cell *matHeaderCellDef>Lane No</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.laneNo)">
+                                        {{ element.laneNo }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="bufferExitTime">
+                                    <th mat-header-cell *matHeaderCellDef>Buffer Exit Time</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.bufferExitTime | date:'dd-MM-yyyy HH:mm' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="jettyEntryTime">
+                                    <th mat-header-cell *matHeaderCellDef>Jetty Entry Time</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.jettyEntryTime | date:'dd-MM-yyyy HH:mm' }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="loadTime">
+                                    <th mat-header-cell *matHeaderCellDef>Load Time (hrs)</th>
+                                    <td mat-cell *matCellDef="let element" [ngClass]="getAlign(element.loadTime)">
+                                        {{ element.loadTime }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="loadingStatus">
+                                    <th mat-header-cell *matHeaderCellDef>Loading Status</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <!-- <span class="status-badge"
+                                            [class.active]="element.loadingStatus === 'Completed'"
+                                            [class.inactive]="element.loadingStatus === 'Delayed'"
+                                            [ngClass]="{'in-progress': element.loadingStatus === 'In Progress'}">
+                                            {{ element.loadingStatus }}
+                                        </span> -->
+                                        {{ element.loadingStatus }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="exceptionFlag">
+                                    <th mat-header-cell *matHeaderCellDef>Exception Flag</th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="status-badge" [class.active]="!element.exceptionFlag"
+                                            [class.inactive]="element.exceptionFlag">
+                                            {{ element.exceptionFlag ? 'Yes' : 'No' }}
+                                        </span>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+
+                            <div *ngIf="dataSource.data.length === 0" class="text-center p-4">
+                                <p>No records found</p>
+                            </div>
+                        </div>
+
+                        <mat-paginator #paginator [length]="totalRows" [pageIndex]="currentPage" [pageSize]="pageSize"
+                            [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" aria-label="Select page"
+                            showFirstLastButtons>
+                        </mat-paginator>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,392 @@
+// Mixins
+@mixin card-style {
+  background: $white;
+  border-radius: $border-radius;
+  padding: 1.5rem;
+  box-shadow: $shadow;
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint ==tablet {
+    @media (max-width: 1024px) {
+      @content;
+    }
+  }
+
+  @if $breakpoint ==mobile {
+    @media (max-width: 768px) {
+      @content;
+    }
+  }
+
+  @if $breakpoint ==small-mobile {
+    @media (max-width: 480px) {
+      @content;
+    }
+  }
+}
+
+// Dashboard Container
+.dashboard-container {
+  line-height: 1.6;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+// Dashboard Header
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $medium-gray;
+
+  .dashboard-title {
+    h1 {
+      color: $dark-blue;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    p {
+      color: $dark-gray;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+    }
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: $primary-blue;
+      @include flex-center;
+      color: $white;
+      font-weight: bold;
+    }
+  }
+}
+
+// Stats Overview
+.stats-overview {
+  display: grid;
+ // grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+ grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+
+  .stat-card {
+    @include card-style;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: $light-blue;
+      @include flex-center;
+      color: $primary-blue;
+      font-size: 1.3rem;
+    }
+
+    .stat-info {
+      h3 {
+        font-size: 1.8rem;
+        color: $dark-blue;
+        margin-bottom: 0.2rem;
+      }
+
+      p {
+        font-size: 0.9rem;
+        color: $dark-gray;
+      }
+    }
+  }
+}
+
+// Dashboard Content
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  @include responsive(tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Main Content
+.main-content-dash {
+  display: grid;
+  gap: 1.5rem;
+}
+
+// Common Section Styles
+.vessels-section,
+.operations-section,
+.quick-actions,
+.recent-activity {
+  @include card-style;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    .section-title {
+      color: $dark-blue;
+      font-size: 1.2rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+
+      &::after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 2.5px;
+        background: linear-gradient(90deg, $dark-blue, $accent-blue);
+        border-radius: 3px;
+        margin-top: 0.5rem;
+      }
+    }
+
+    .view-all {
+      color: $primary-blue;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+  }
+}
+
+// Vessels Section
+.vessels-section {
+  .vessels-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+      text-align: left;
+      padding: 0.8rem;
+      border-bottom: 1px solid $medium-gray;
+      color: $dark-blue;
+      font-weight: 500;
+    }
+
+    td {
+      padding: 0.8rem;
+      border-bottom: 1px solid $light-gray;
+    }
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    &.status-berthing {
+      background-color: rgba($accent-blue, 0.2);
+      color: $dark-blue;
+    }
+
+    &.status-anchorage {
+      background-color: rgba(255, 193, 7, 0.2);
+      color: #b38b00;
+    }
+
+    &.status-sailing {
+      background-color: rgba(76, 175, 80, 0.2);
+      color: #2e7d32;
+    }
+  }
+}
+
+// Operations Section
+.operations-section {
+  .operations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+
+    @include responsive(mobile) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include responsive(small-mobile) {
+      grid-template-columns: 1fr;
+    }
+
+    .operation-card {
+      background: $light-blue;
+      border-radius: $border-radius;
+      padding: 1.2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .operation-icon {
+        font-size: 1.8rem;
+        color: $primary-blue;
+        margin-bottom: 0.8rem;
+      }
+
+      h4 {
+        color: $dark-blue;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        font-size: 0.8rem;
+        color: $dark-gray;
+      }
+    }
+  }
+}
+
+// sidePannel
+.sidePannel {
+  display: grid;
+  gap: 1.5rem;
+}
+
+// Quick Actions
+.quick-actions {
+  .action-buttons {
+    display: grid;
+    gap: 0.8rem;
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: $light-blue;
+      border: none;
+      border-radius: $border-radius;
+      color: $dark-blue;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: $primary-blue;
+        color: $white;
+      }
+
+      i {
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+// Recent Activity
+.recent-activity {
+  .activity-list {
+    display: grid;
+    gap: 1rem;
+
+    .activity-item {
+      display: flex;
+      gap: 0.8rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid $light-gray;
+
+      .activity-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: $light-blue;
+        @include flex-center;
+        color: $primary-blue;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+      }
+
+      .activity-content {
+        h4 {
+          font-size: 0.9rem;
+          color: $dark-blue;
+          margin-bottom: 0.2rem;
+        }
+
+        p {
+          font-size: 0.8rem;
+          color: $dark-gray;
+        }
+
+        .activity-time {
+          font-size: 0.7rem;
+          color: #888;
+          margin-top: 0.2rem;
+        }
+      }
+    }
+  }
+}
+
+// Charts Section
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  @include responsive(mobile) {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card {
+    @include card-style;
+
+    .chart-container {
+      height: 300px;
+      position: relative;
+
+      canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@include responsive(mobile) {
+  .dashboard-container {
+    padding: 1rem;
+  }
+
+  .stats-overview {
+   // grid-template-columns: 1fr;
+   grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include responsive(small-mobile) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}

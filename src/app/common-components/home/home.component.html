@@ -1,0 +1,257 @@
+<div class="dashboard-container">
+
+  <!-- Date Filter Bar -->
+  <div class="date-filter-bar">
+    <div class="date-filter-left">
+      <i class="fas fa-calendar-alt date-filter-icon"></i>
+      <span class="date-filter-label">Filter by Date</span>
+    </div>
+
+    <div class="date-filter-right">
+      <!-- Single trigger field -->
+      <div class="date-range-field" (click)="toggleDatePicker($event)">
+        <i class="fas fa-calendar date-range-field-icon"></i>
+        <span class="date-range-field-text">{{ getDisplayRange() }}</span>
+        <i class="fas fa-chevron-down date-range-chevron" [class.rotated]="datePickerOpen"></i>
+      </div>
+
+      <!-- Dropdown popover -->
+      <div class="drp-dropdown" *ngIf="datePickerOpen" (click)="$event.stopPropagation()">
+
+        <!-- Left: Presets -->
+        <div class="drp-presets">
+          <div class="drp-preset-item" *ngFor="let p of presets" [class.active]="activePreset === p.label" (click)="applyPreset(p)">
+            {{ p.label }}
+          </div>
+        </div>
+
+        <!-- Right: Calendars + time -->
+        <div class="drp-calendars-wrap">
+
+          <div class="drp-calendars">
+
+            <!-- Left calendar -->
+            <div class="drp-calendar">
+              <div class="drp-cal-header">
+                <button class="drp-nav-btn" (click)="prevMonth()"><i class="fas fa-chevron-left"></i></button>
+                <span class="drp-cal-title">{{ getMonthLabel(leftYear, leftMonth) }}</span>
+                <button class="drp-nav-btn" (click)="nextMonth()"><i class="fas fa-chevron-right"></i></button>
+              </div>
+              <div class="drp-cal-grid">
+                <div class="drp-day-label" *ngFor="let d of dayLabels">{{ d }}</div>
+                <div
+                  *ngFor="let cell of leftCells"
+                  class="drp-day"
+                  [class.empty]="!cell"
+                  [class.today]="cell && isToday(cell)"
+                  [class.selected-start]="cell && isStart(cell)"
+                  [class.selected-end]="cell && isEnd(cell)"
+                  [class.in-range]="cell && isInRange(cell)"
+                  [class.disabled]="cell && isFuture(cell)"
+                  (click)="cell && !isFuture(cell) && selectDay(cell)"
+                  (mouseenter)="cell && !isFuture(cell) && hoverDay(cell)"
+                >
+                  {{ cell ? cell.getDate() : '' }}
+                </div>
+              </div>
+              <!-- From time -->
+              <div class="drp-time-row">
+                <span class="drp-time-label">From time</span>
+                <select class="drp-time-select" [(ngModel)]="fromHour">
+                  <option *ngFor="let h of hours" [value]="h">{{ h | number:'2.0-0' }}</option>
+                </select>
+                <span class="drp-time-sep">:</span>
+                <select class="drp-time-select" [(ngModel)]="fromMinute">
+                  <option *ngFor="let m of minutes" [value]="m">{{ m | number:'2.0-0' }}</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Right calendar -->
+            <div class="drp-calendar">
+              <div class="drp-cal-header">
+                <span class="drp-cal-title">{{ getMonthLabel(rightYear, rightMonth) }}</span>
+              </div>
+              <div class="drp-cal-grid">
+                <div class="drp-day-label" *ngFor="let d of dayLabels">{{ d }}</div>
+                <div
+                  *ngFor="let cell of rightCells"
+                  class="drp-day"
+                  [class.empty]="!cell"
+                  [class.today]="cell && isToday(cell)"
+                  [class.selected-start]="cell && isStart(cell)"
+                  [class.selected-end]="cell && isEnd(cell)"
+                  [class.in-range]="cell && isInRange(cell)"
+                  [class.disabled]="cell && isFuture(cell)"
+                  (click)="cell && !isFuture(cell) && selectDay(cell)"
+                  (mouseenter)="cell && !isFuture(cell) && hoverDay(cell)"
+                >
+                  {{ cell ? cell.getDate() : '' }}
+                </div>
+              </div>
+              <!-- To time -->
+              <div class="drp-time-row">
+                <span class="drp-time-label">To time</span>
+                <select class="drp-time-select" [(ngModel)]="toHour">
+                  <option *ngFor="let h of hours" [value]="h">{{ h | number:'2.0-0' }}</option>
+                </select>
+                <span class="drp-time-sep">:</span>
+                <select class="drp-time-select" [(ngModel)]="toMinute">
+                  <option *ngFor="let m of minutes" [value]="m">{{ m | number:'2.0-0' }}</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer -->
+          <div class="drp-footer">
+            <button class="drp-cancel-btn" (click)="closeDatePicker()">Cancel</button>
+            <button class="drp-apply-btn" (click)="applyDateFilter()">APPLY</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Backdrop -->
+      <div class="drp-backdrop" *ngIf="datePickerOpen" (click)="closeDatePicker()"></div>
+    </div>
+  </div>
+
+  <!-- Gate & Trailer Section -->
+  <section class="stat-section">
+    <h2 class="section-group-title">{{ gateTrailerTitle }}</h2>
+    <div class="stat-cards-grid">
+      <div class="stat-card" *ngFor="let card of gateTrailerCards; let i = index" [ngClass]="getCardColor(i)">
+        <h3>{{ card.value }}</h3>
+        <p>{{ card.label }}</p>
+      </div>
+      <div class="stat-cards-empty" *ngIf="gateTrailerCards.length === 0">
+        <i class="fas fa-spinner fa-spin"></i> Loading...
+      </div>
+    </div>
+  </section>
+
+  <!-- VIN Status Section -->
+  <section class="stat-section">
+    <h2 class="section-group-title">{{ vinStatusTitle }}</h2>
+    <div class="stat-cards-grid">
+      <div class="stat-card" *ngFor="let card of vinStatusCards; let i = index" [ngClass]="getCardColor(i)">
+        <h3>{{ card.value }}</h3>
+        <p>{{ card.label }}</p>
+      </div>
+      <div class="stat-cards-empty" *ngIf="vinStatusCards.length === 0">
+        <i class="fas fa-spinner fa-spin"></i> Loading...
+      </div>
+    </div>
+  </section>
+
+  <!-- Yard & Wash Section -->
+  <section class="stat-section">
+    <h2 class="section-group-title">{{ yardWashTitle }}</h2>
+
+    <div class="stat-cards-grid">
+
+      <div
+        class="stat-card"
+        *ngFor="let card of yardWashCards; let i = index"
+        [ngClass]="getCardColor(i)">
+
+        <h3>{{ card.value }}</h3>
+        <p>{{ card.label }}</p>
+
+      </div>
+
+      <div class="stat-cards-empty" *ngIf="yardWashCards.length === 0">
+        <i class="fas fa-spinner fa-spin"></i>
+        Loading...
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Track Vehicle Status -->
+  <section class="tracking-section">
+    <div class="section-header">
+      <h2 class="section-title">Track VIN / Trailer Status</h2>
+    </div>
+    <div class="tracking-box">
+      <input type="text" [(ngModel)]="searchValue" placeholder="Enter VIN No or Trailer No" class="tracking-input" />
+      <button class="tracking-btn" (click)="trackStatus()">Track Status</button>
+      <button class="tracking-clear-btn" (click)="clearTracking()">Clear</button>
+    </div>
+    <div class="tracking-result" *ngIf="trackingData">
+      <div class="tracking-result-header">
+        <div class="tracking-icon"><i class="fas fa-car"></i></div>
+        <div class="tracking-details">
+          <h3 class="tracking-number">{{ trackingData.searchValue }}</h3>
+          <div class="tracking-status-row">
+            <div class="status-chip">
+              <i class="fas fa-check-circle"></i>
+              {{ trackingData.transactionStatusName }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Row -->
+  <div class="bottom-row">
+    <section class="chart-card">
+      <div class="section-header">
+        <h2 class="section-title">Driver Performance</h2>
+      </div>
+      <div class="chart-container">
+        <canvas #acquisitionChart></canvas>
+      </div>
+    </section>
+
+    <section class="damaged-vehicles-section">
+      <div class="damaged-header">
+        <h2 class="damaged-title">Damaged vehicles <span class="damaged-count">{{ totalDamagedVehicles }}</span></h2>
+        <!-- <button class="view-all-btn">View all <i class="fas fa-arrow-up-right-from-square"></i></button> -->
+      </div>
+
+      <div class="damaged-list">
+        <div class="damaged-item" *ngFor="let vehicle of damagedVehiclesList">
+          <div class="damaged-item-left">
+            <div class="damaged-car-icon"><i class="fas fa-car"></i></div>
+            <div class="damaged-vin-info">
+              <span class="damaged-vin">{{ vehicle.vin }}</span>
+            </div>
+          </div>
+          <div class="damage-tags">
+            <span
+              class="damage-tag"
+              [ngClass]="getDamageTagClass(item)"
+              *ngFor="let item of vehicle.checkLists">
+              {{ item }}
+            </span>
+            <span class="damage-tag tag-default" *ngIf="vehicle.checkLists.length === 0">No issues logged</span>
+          </div>
+        </div>
+
+        <div class="stat-cards-empty" *ngIf="isDamagedLoading">
+          <i class="fas fa-spinner fa-spin"></i> Loading...
+        </div>
+        <div class="stat-cards-empty" *ngIf="!isDamagedLoading && damagedVehiclesList.length === 0">
+          No damaged vehicles found
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <mat-paginator
+        #damagedPaginator
+        [length]="damagedTotalElements"
+        [pageIndex]="damagedPage"
+        [pageSize]="damagedPageSize"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="damagedPageChanged($event)"
+        showFirstLastButtons
+        aria-label="Select page">
+      </mat-paginator>
+    </section>
+  </div>
+
+</div>

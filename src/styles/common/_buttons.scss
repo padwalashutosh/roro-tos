@@ -1,0 +1,192 @@
+button.button.button {
+    &--primary {
+        @include button-style($primary-color, $primary-hover-color);
+    }
+
+    &--warn {
+        @include button-style($white, darken($white, 10%));
+        color: rgb(54, 53, 53)
+    }
+
+    &--danger {
+        @include button-style($danger-color, darken($danger-color, 10%));
+    }
+
+    &--secondary {
+        @include button-style(#71888a, lighten(#71888a, 15%));
+    }
+
+    &--discard {
+        @include button-style(lighten($primary-color-2, 50%), lighten($primary-color-2, 40%));
+        color: darken($primary-color, 20%);
+    }
+
+    &--resend {
+        @include button-style(lighten($danger-color, 30%), lighten($danger-color, 20%));
+        color: darken($danger-color, 20%);
+    }
+
+    &--primary-2 {
+        @include button-style(lighten($primary-color-2, 50%), lighten($primary-color-2, 40%));
+        color: darken($primary-color, 20%);
+    }
+
+    &--gap {
+        margin-left: $spacing-unit * 1;
+    }
+}
+
+.inline-action-buttons {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
+
+    .amended-btn {
+        color: #FF8F00 !important;
+    }
+
+    .amended-btn:hover {
+        background-color: rgba(0, 137, 123, 0.1);
+    }
+}
+
+/* STATUS BADGE SYSTEM */
+/* ================== */
+.form-status {
+    margin-right: auto;
+    padding-left: 16px;
+
+    .transaction-status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 12.5px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+            cursor: default;
+        }
+
+        &.status-draft {
+            background-color: #1976D2;
+        }
+
+        &.status-amended {
+            background-color: #FF8F00;
+        }
+
+        &.status-submitted {
+            background-color: #388E3C;
+        }
+
+
+        &.status-waiting {
+            background-color: #757575;
+        }
+
+        &.status-called {
+            background-color: #0288D1;
+        }
+
+        &.status-entered {
+            background-color: #F57C00;
+        }
+
+        &.status-completed {
+            background-color: #4CAF50;
+        }
+
+        &.status-cancelled {
+            background-color: #D32F2F;
+        }
+    }
+}
+
+.table-transaction-status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #ffffff;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+        cursor: default;
+    }
+
+    &.status-draft {
+        background-color: #1976D2;
+    }
+
+    &.status-amended {
+        background-color: #FF8F00;
+    }
+
+    &.status-submitted {
+        background-color: #388E3C;
+    }
+
+
+    &.status-waiting {
+        background-color: #757575;
+    }
+
+    &.status-called {
+        background-color: #0288D1;
+    }
+
+    &.status-entered {
+        background-color: #F57C00;
+    }
+
+    &.status-completed {
+        background-color: #4CAF50;
+    }
+
+    &.status-cancelled {
+        background-color: #D32F2F;
+    }
+    
+      &.status-registered {
+        background-color: #1976D2;
+    }
+
+    &.status-inprogress {
+        background-color: #FF8F00;
+    }
+
+    &.status-rejected {
+        background-color: #D32F2F;
+    }
+}
+
+.table-badge {
+    font-size: 10px;
+    padding: 4px 8px;
+}
+
+.suffix-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    white-space: nowrap;
+}
+
+mat-form-field .mat-mdc-form-field-suffix {
+    display: flex !important;
+    align-items: center;
+}
